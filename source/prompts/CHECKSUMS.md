@@ -92,7 +92,7 @@ SHA-256 каталога (кроме самого CHECKSUMS). Не доказы�
 | `UNIVERSAL_AI_ADAPTERS.md` | `dba5dbc1e976c99fb19b081bc3945c1e816941fe3495b413e13233d523e92f9a` |
 | `UNIVERSAL_FALLBACK.md` | `2969753c9a71c9bc1755b53e44f3b2dfaadbc2b8988c6fecc7d0dc607386bee8` |
 | `YTY_MASTER_AI_PROJECT_PROTOCOL.md` | `0c2a6e42fd1d9330895a8f1e905e534de9ee68043ff5706af14a128eb3deb514` |
-| `adapter_engine.py` | `daa8e113d8fa9548b7c2b83a716e047a664f19a3ce5d2c49a0beeab622446ac4` |
+| `adapter_engine.py` | `6faf9207f98926638341d957223ff62c8fac2412e21020890ab2394d2b80d23a` |
 | `capability_engine.py` | `a9c59cae6adc4973cfed88c67de82c5ca2f7bf649942633e7fe7312443e73145` |
 | `check_catalog.py` | `c84e27132833dd016e51cc821e39b935875229d9d62c6d7f1d795cb10e461665` |
 | `reliability_engine.py` | `6a2a8525654fe248cff776ab1c408bcb6fab795938e8d40d5788b8e0b7af5309` |

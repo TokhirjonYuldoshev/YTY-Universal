@@ -34,9 +34,12 @@ PLATFORMS = (
     "github-copilot",
     "antigravity",
 )
+# OpenCode Free is an internal channel only: external POST is refused by the
+# provider. OpenCode Go is the first externally usable executor.
+INTERNAL_ONLY_EXECUTORS = ("opencode",)
 EXECUTOR_ORDER = (
-    ("opencode", "opencode"),
     ("opencode-go", "opencode"),
+    ("opencode", "opencode"),
     ("codex", "codex"),
     ("antigravity", "antigravity"),
     ("claude-code", "claude-code"),
@@ -1300,6 +1303,7 @@ def executor_order(ready=(), *, go_included=False):
         "priority": rows,
         "suggested": selected,
         "readiness": "CALLER_SUPPLIED",
+        "externalEgressUnavailable": list(INTERNAL_ONLY_EXECUTORS),
         "execution_authorized": False,
     }
 

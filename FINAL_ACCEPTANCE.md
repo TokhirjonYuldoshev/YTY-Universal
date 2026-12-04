@@ -6,9 +6,10 @@
 
 ## 1. Закреплённый артефакт
 
-- `YTY_UNIVERSAL_v4.2.1_GROQ_PRIORITY_PREVIEW.zip`
-- Размер: 564355 байт
-- SHA-256: `2718bbec968e3d4758ee5d3957a9a937027304f86f6b0ddc502befeb407f3d69`
+- `YTY_UNIVERSAL_v4.2.1_GO_FIRST_PREVIEW.zip`
+- Размер: 564602 байт
+- SHA-256: `223693c77f62fe78968865936c7c4b636761b659113a07589b258d2a79c523b8`
+- Архивный: `YTY_UNIVERSAL_v4.2.1_GROQ_PRIORITY_PREVIEW.zip` (564355 байт, `2718bbec968e3d4758ee5d3957a9a937027304f86f6b0ddc502befeb407f3d69`)
 - Архивный checkpoint: `YTY_UNIVERSAL_v4.2.1_RC_DOCS_FIX_PREVIEW.zip` (563470 байт, SHA-256 `2f87bcd15b806587abab9393945d519d3ed303770f2fbd565f4544454bc69039`)
 - 113 записей, CRC OK, 112 хешей в `source/EVIDENCE_MANIFEST.json`, `source/` побайтно совпадает с ZIP.
 - Отличается от архивного `RC_DOCS_FIX_PREVIEW` добавлением `groq` в очередь исполнителей (`adapter_engine.py`, `test_adapters.py`, документация, CHECKSUMS, manifest, evidence). От `REL07_VERIFIED_PREVIEW` — дополнительно правкой строки 45 README.
@@ -41,13 +42,13 @@
 ## 4. Пакет для независимого аудита
 
 - `AUDIT_PACKET.json` — `task --portable-text`, `PREPARED_NOT_SENT`, `execution_authorized=false`, 6 документов.
-  SHA-256: `369ae22b4bfdbf335b3fc95086e14ad97472e26d98aa7f979346da58611e3757`
+  SHA-256: `7d086eb2d85ca52d7fe08366b4542be11d9351357246e296d540598a21bb30b2`
 - `AUDIT_PACKET_VERIFICATION.json` — `AUDIT_PACKET_VERIFIED`, `errors=[]`.
 - Пакет не уполномочивает исполнение и не содержит секретов.
 
 ## 5. Чеклист независимой проверки (read-only)
 
-1. Скачать ZIP из доверенного источника и сверить SHA-256 `2718bb…4f3d69`.
+1. Скачать ZIP из доверенного источника и сверить SHA-256 `223693…523b8`.
 2. Проверить CRC всех записей, количество записей (113) и отсутствие symlink/encrypted/ambiguous путей.
 3. Пересчитать `sha256` каждого файла и сверить с `source/EVIDENCE_MANIFEST.json` (112 записей).
 4. Запустить `check_catalog.py` из распакованной копии; подтвердить 93/61/10/66/92 и exit 0.

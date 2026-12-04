@@ -880,8 +880,8 @@ class ContractTests(unittest.TestCase):
 
     def test_executor_priority_and_go_gate(self):
         expected = [
-            "opencode",
             "opencode-go",
+            "opencode",
             "codex",
             "antigravity",
             "claude-code",
@@ -895,8 +895,9 @@ class ContractTests(unittest.TestCase):
         ]
         result = a.executor_order(["antigravity", "opencode-go", "codex"])
         self.assertEqual([item["id"] for item in result["priority"]], expected)
-        self.assertEqual(result["priority"][1]["adapter"], "opencode")
+        self.assertEqual(result["priority"][0]["adapter"], "opencode")
         self.assertEqual(result["suggested"], "codex")
+        self.assertEqual(result["externalEgressUnavailable"], ["opencode"])
         self.assertFalse(result["execution_authorized"])
         self.assertIsNone(a.executor_order()["suggested"])
         ready = ["cursor", "gemini-cli", "gemini-chat", "chatgpt"]
@@ -911,7 +912,7 @@ class ContractTests(unittest.TestCase):
             a.executor_order(["opencode-go", "opencode"], go_included=True)[
                 "suggested"
             ],
-            "opencode",
+            "opencode-go",
         )
 
     def test_verify_prepared_packet_checks_pin_and_metadata(self):

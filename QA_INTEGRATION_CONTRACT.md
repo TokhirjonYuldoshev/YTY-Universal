@@ -58,6 +58,14 @@
 - **QA Hub**: получает только read-only JSON-отчёт с verdict, счётчиками и ограничениями; Universal не дублирует мониторинг.
 - **Cloud Orchestrator**: получает квитанцию/результат через existing intake; Universal не создаёт вторую очередь и не выдаёт допуски.
 
+## 6a. Готовые пакеты передачи
+
+**QA ENGINE:** взять `prepare_task` пакет (schema 1), удостовериться, что `skill_version=1.1.0` и `skill_sha256=707a5c4b…0b5e46`, выполнить собственный fixture/task локально без сети, вернуть JSON с `verdict`, `test_counts`, `artifacts[].sha256`, `limitations`, `runtime_version`. При отсутствии снимка — `NO_ACCESS`, не PASS.
+
+**QA Hub:** принять только read-only JSON-отчёт QA ENGINE; сохранить verdict, счётчики и SHA артефактов; не инициировать повторный прогон и не изменять исходный проект.
+
+**Cloud Orchestrator:** принять квитанцию через существующий `--intake-approved` / verified-packet путь; связать `task_id`, `skill_version`, `runtime_version`, `permission_receipt_ref` и SHA отчёта; новый dispatch требует отдельной одобренной карточки. Universal не создаёт вторую очередь и не выдаёт допуски.
+
 ## 7. Фактическая проверка совместимости
 
 | Проверка | Результат |

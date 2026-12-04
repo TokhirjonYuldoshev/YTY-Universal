@@ -13,7 +13,7 @@
 ## 2. Версии и закрепление
 
 - Канонический SKILL: `/Скиллы/CHAT - PROMPT/YTY-QA-AQA-ENGINE/`, `skill_version = 1.1.0`.
-- Локальный неизменяемый снимок: `YTY-QA-AQA-ENGINE/reference/universal-skill-v1.1.0/` — 24 документа, `SHA256SUMS.txt` SHA-256 `707a5c4b325347b420e8e5a8c8593d215fcb51e218099313dbf91287430b5e46`; проверено 24/24, расхождений 0.
+- Локальный неизменяемый снимок: `YTY-QA-AQA-ENGINE/reference/universal-skill-v1.1.0/` — 24 документа, манифест `YTY-QA-AQA-ENGINE/reference/SHA256SUMS.txt` SHA-256 `707a5c4b325347b420e8e5a8c8593d215fcb51e218099313dbf91287430b5e46`; проверено 24/24, расхождений 0.
 - `runtime_version` определяется отдельно вызовом `yty-qa --version`; версия SKILL и версия runtime **никогда не смешиваются**.
 - Universal хранит только pin и адрес снимка; копию канонической Library не создаёт.
 
@@ -47,9 +47,9 @@
 
 ## 5. Контракт результата и безопасный fallback
 
-- `verify_result()` fail-closed: схема, известный `verdict`, nonempty `artifacts` с SHA-256, обязательный `limitations`.
-- Если runtime недоступен, `verdict=PASS` **никогда** не принимается → `FALSE_PASS_BLOCKED`.
-- При отсутствии runtimeUniform генерирует `SKILL_ONLY` с ограничениями `RUNTIME_UNAVAILABLE`, `NO_RUNTIME_EVIDENCE`, `NO_FALSE_PASS`, `AI_GUIDANCE_ONLY` — это рекомендации AI, не доказательство прогона.
+- `verify_result()` fail-closed: требуется `prepared` пакет; runtime-статус берётся только из него; связываются `task_id`, `mode`, `skill_version`, `skill_sha256`, `runtime_version`; схема, известный `verdict`, nonempty `artifacts` с hex SHA-256, обязательный `limitations`. CLI требует `--prepared`.
+- Если runtime недоступен или пакет не связан, `verdict=PASS` **никогда** не принимается → `FALSE_PASS_BLOCKED` / `INVALID`; exit code 2.
+- При отсутствии runtime Universal генерирует `SKILL_ONLY` с ограничениями `RUNTIME_UNAVAILABLE`, `NO_RUNTIME_EVIDENCE`, `NO_FALSE_PASS`, `AI_GUIDANCE_ONLY` — это рекомендации AI, не доказательство прогона.
 - Нет сети, нет dispatch, нет записи в целевой проект, ключи и секреты не выводятся.
 
 ## 6. Передача потребителям
@@ -71,14 +71,14 @@
 | Проверка | Результат |
 |---|---|
 | `check_catalog.py` | 93 файла, 61 промпт, 10 модулей, 66 команд, 92 SHA-256 — без изменений |
-| Windows `run_checks.py --junit ../windows-qa-bridge-junit.xml` | **145/145 PASS, exit 0** |
-| Linux Docker `python:3.12-slim --network none`, из ZIP | **145 тестов, 4 skip (нет снимка SKILL в контейнере), exit 0** |
+| Windows `run_checks.py --junit ../windows-qa-review-fix-v2-junit.xml` | **154/154 PASS, exit 0** |
+| Linux Docker `python:3.12-slim --network none`, из ZIP | **154 теста, 6 skip (нет снимка SKILL в контейнере), exit 0** |
 | Снимок SKILL v1.1.0 | 24/24 файла, SHA-256 совпали |
 | QA-алиасы | 29 = 22 базовых + 7 Evidence-First |
 | Auto Installer / adapterы / режимы | регрессия PASS, обратная совместимость сохранена |
 | Живой QA-прогон | **NOT_RUN** (разрешено только adapter discovery, реальный target не проверялся) |
 
-Архив: `YTY_UNIVERSAL_v4.2.1_QA_E2E_PREVIEW.zip`, 574784 байт, SHA-256 `4616ec586ce2f872ed409f9e1b662e38188804f45f4cf8071e2268356c21dd55`. Bridge доступен через `adapter_engine.py qa`.
+Архив: `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`, 576181 байт, SHA-256 `6141c37fb4f24b0c532d177c7836f62d3654b49dd41270f6a4353ba3b97477f6`. Bridge доступен через `adapter_engine.py qa`.
 
 ## 8. Открытые условия
 

@@ -78,7 +78,7 @@ class QABridgeEndToEndTests(unittest.TestCase):
             report = json.loads(raw)
             self.assertEqual(report["task_id"], packet["task_id"])
             self.assertIn(report["runtime_version"], packet["runtime_version"])
-            checked = qi.verify_result(report, runtime_status=packet["runtime_status"])
+            checked = qi.verify_result(report, prepared=packet)
             self.assertEqual(checked["status"], "VERIFIED")
             self.assertFalse(checked["pass"])
             self.assertNotIn("Authorization", raw)
@@ -92,7 +92,16 @@ class QABridgeEndToEndTests(unittest.TestCase):
             "artifacts": [{"path": "evidence.bin", "sha256": "a" * 64}],
             "limitations": [],
         }
-        checked = qi.verify_result(report, runtime_status="UNAVAILABLE")
+        prepared = {
+            "task_id": "QA-E2E-002",
+            "mode": "QA EVIDENCE",
+            "skill_version": "1.1.0",
+            "skill_sha256": "a" * 64,
+            "runtime_version": "1.1.0-stub",
+            "runtime_status": "UNAVAILABLE",
+            "execution_authorized": False,
+        }
+        checked = qi.verify_result(report, prepared=prepared)
         self.assertEqual(checked["status"], "FALSE_PASS_BLOCKED")
         self.assertFalse(checked["pass"])
 

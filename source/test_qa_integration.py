@@ -63,6 +63,8 @@ class QAIntegrationTests(unittest.TestCase):
         self.assertEqual(len(packet["required_gates"]), 6)
 
     def test_runtime_available_path_with_local_stub(self):
+        if not SNAPSHOT.is_dir():
+            self.skipTest("canonical QA SKILL snapshot unavailable")
         with tempfile.TemporaryDirectory() as folder:
             stub = Path(folder) / "stub.py"
             stub.write_text("print('yty-qa 1.1.0-stub')\n", encoding="utf-8")
@@ -87,35 +89,72 @@ class QAIntegrationTests(unittest.TestCase):
     def test_pass_allowed_only_with_available_runtime(self):
         result = {
             "schema_version": 1,
+            "task_id": "QA-TEST",
             "verdict": "PASS",
             "artifacts": [{"path": "report.json", "sha256": "c" * 64}],
             "limitations": ["local fixture"],
         }
-        checked = qi.verify_result(result, runtime_status="AVAILABLE")
+        checked = qi.verify_result(result, prepared=self._prepared())
         self.assertEqual(checked["status"], "VERIFIED")
         self.assertTrue(checked["pass"])
+
+    @staticmethod
+    def _prepared(status="AVAILABLE", task_id="QA-TEST"):
+        return {
+            "task_id": task_id,
+            "mode": "QA EVIDENCE",
+            "skill_version": "1.1.0",
+            "skill_sha256": "a" * 64,
+            "runtime_version": "1.1.0-stub",
+            "runtime_status": status,
+            "execution_authorized": False,
+        }
 
     def test_runtime_unavailable_can_never_produce_pass(self):
         result = {
             "schema_version": 1,
+            "task_id": "QA-TEST",
             "verdict": "PASS",
             "artifacts": [{"path": "report.json", "sha256": "a" * 64}],
             "limitations": [],
         }
-        checked = qi.verify_result(result, runtime_status="UNAVAILABLE")
+        checked = qi.verify_result(result, prepared=self._prepared("UNAVAILABLE"))
         self.assertEqual(checked["status"], "FALSE_PASS_BLOCKED")
         self.assertFalse(checked["pass"])
 
     def test_valid_fail_result_is_accepted_without_pass(self):
         result = {
             "schema_version": 1,
+            "task_id": "QA-TEST",
             "verdict": "FAIL",
             "artifacts": [{"path": "report.json", "sha256": "b" * 64}],
             "limitations": ["local fixture"],
         }
-        checked = qi.verify_result(result)
+        checked = qi.verify_result(result, prepared=self._prepared())
         self.assertEqual(checked["status"], "VERIFIED")
         self.assertFalse(checked["pass"])
+
+    def test_result_must_bind_to_prepared_task(self):
+        result = {
+            "schema_version": 1,
+            "task_id": "ANOTHER-TASK",
+            "verdict": "FAIL",
+            "artifacts": [{"path": "report.json", "sha256": "b" * 64}],
+            "limitations": [],
+        }
+        checked = qi.verify_result(result, prepared=self._prepared())
+        self.assertEqual(checked["status"], "INVALID")
+        self.assertEqual(checked["reason"], "BINDING_MISMATCH")
+
+    def test_missing_prepared_is_rejected(self):
+        result = {
+            "schema_version": 1,
+            "verdict": "PASS",
+            "artifacts": [],
+            "limitations": [],
+        }
+        checked = qi.verify_result(result)
+        self.assertEqual(checked["reason"], "PREPARED_REQUIRED")
 
     def test_fallback_is_skill_only_and_never_pass(self):
         if not SNAPSHOT.is_dir():

@@ -919,8 +919,8 @@ class ContractTests(unittest.TestCase):
         result = a.executor_order(task_text="Fix the traceback")
         fallback = result["fallbackPlan"]
         self.assertEqual(fallback["capability"], "fix")
-        self.assertEqual(fallback["attempts"][0]["tier"], "INTERNAL_ONLY")
-        self.assertEqual(fallback["attempts"][1]["tier"], "GO_SUBSCRIPTION")
+        self.assertEqual(fallback["attempts"][0]["tier"], "GO_SUBSCRIPTION")
+        self.assertEqual(fallback["attempts"][1]["tier"], "INTERNAL_ONLY")
         self.assertFalse(fallback["executionAuthorized"])
         self.assertFalse(fallback["projectWritesAllowed"])
         self.assertEqual(len(fallback["attempts"]), 12)
@@ -1064,6 +1064,27 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(probed["status"], "QA_PROBED")
         self.assertEqual(probed["aliases"], 29)
         self.assertEqual(probed["evidenceFirstAliases"], 7)
+        missing = subprocess.run(
+            command + ["--verify-result", str(BASE / "manifest.json")],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(missing.returncode, 2)
+
+    def test_fallback_plan_starts_with_go_and_uses_capability(self):
+        result = a.executor_order(task_text="Improve UI layout")["fallbackPlan"]
+        self.assertEqual(result["attempts"][0]["tier"], "GO_SUBSCRIPTION")
+        self.assertEqual(result["capability"], "ui")
+        self.assertTrue(any(item["capabilityMatch"] for item in result["attempts"]))
+        self.assertEqual(a.task_capability("build a guide"), "general")
+
+    def test_internal_channel_is_not_suggested(self):
+        self.assertIsNone(a.executor_order(["opencode"])["suggested"])
+        self.assertEqual(
+            a.executor_order(["opencode"], internal_allowed=True)["suggested"],
+            "opencode",
+        )
 
     def test_all_shortcuts(self):
         for alias, mode in a.SHORTCUTS.items():

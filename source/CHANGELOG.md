@@ -2,6 +2,7 @@
 
 ## Working tree after RC_NEXT
 
+- Closed a false-PASS path: result verification now requires the prepared task packet, takes runtime status from it, binds task/mode/skill/runtime fields, validates hex SHA-256 and exits 2 on refusal. Fallback starts with Go; internal-only channel is not suggested without explicit opt-in.
 - Exposed the QA bridge as a first-class `adapter_engine.py qa` subcommand (`--probe`, `--alias`, `--prepare-task`, `--verify-result`) with fail-closed defaults.
 - Added a read-only bridge to the standalone YTY QA & AQA ENGINE: pinned canonical SKILL v1.1.0 manifest (24 documents), 22 base plus 7 Evidence-First QA aliases, separated skill/runtime versions, a version-1 task contract and fail-closed result verification with `FALSE_PASS_BLOCKED` and `SKILL_ONLY` fallback. No QA methodology was copied and no second engine was created.
 - Aligned the executor chain with YTY-Cloud-Orchestrator: OpenCode Go is first, OpenCode Free is internal-only with `externalEgressUnavailable`, and Groq is an inline candidate after Gemini Chat.

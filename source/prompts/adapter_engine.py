@@ -1310,10 +1310,24 @@ FALLBACK_TIERS = {
     "local-ai": "LOCAL",
 }
 TIER_ORDER = {
-    "INTERNAL_ONLY": 0,
-    "GO_SUBSCRIPTION": 1,
+    "GO_SUBSCRIPTION": 0,
+    "INTERNAL_ONLY": 1,
     "OTHER_SUBSCRIPTION": 2,
     "LOCAL": 3,
+}
+EXECUTOR_CAPABILITIES = {
+    "opencode-go": ("general", "fix", "validation", "complex"),
+    "opencode": ("general", "fix"),
+    "codex": ("general", "fix", "validation", "complex"),
+    "antigravity": ("validation", "ui"),
+    "claude-code": ("general", "fix", "complex"),
+    "chatgpt": ("general",),
+    "gemini-chat": ("general",),
+    "groq": ("general", "fix"),
+    "gemini-cli": ("general", "ui"),
+    "cursor": ("general", "fix"),
+    "github-copilot": ("general", "fix"),
+    "local-ai": ("general",),
 }
 
 
@@ -1322,7 +1336,14 @@ def task_capability(task_text):
         return "general"
     lowered = task_text.casefold()
     scored = [
-        (sum(lowered.count(word) for word in words), -index, cap)
+        (
+            sum(
+                len(re.findall(r"\b" + re.escape(word) + r"\b", lowered))
+                for word in words
+            ),
+            -index,
+            cap,
+        )
         for index, (cap, words) in enumerate(FALLBACK_KEYWORDS.items())
     ]
     best = max(scored)
@@ -1334,7 +1355,11 @@ def fallback_plan(task_text):
     capability = task_capability(task_text)
     ordered = sorted(
         EXECUTOR_ORDER,
-        key=lambda pair: (TIER_ORDER[FALLBACK_TIERS[pair[0]]], pair[0]),
+        key=lambda pair: (
+            TIER_ORDER[FALLBACK_TIERS[pair[0]]],
+            0 if capability in EXECUTOR_CAPABILITIES.get(pair[0], ()) else 1,
+            pair[0],
+        ),
     )
     return {
         "capability": capability,
@@ -1344,6 +1369,7 @@ def fallback_plan(task_text):
                 "id": name,
                 "tier": FALLBACK_TIERS[name],
                 "adapter": adapter,
+                "capabilityMatch": capability in EXECUTOR_CAPABILITIES.get(name, ()),
             }
             for index, (name, adapter) in enumerate(ordered, 1)
         ],
@@ -1352,14 +1378,18 @@ def fallback_plan(task_text):
     }
 
 
-def executor_order(ready=(), *, go_included=False, task_text=None):
+def executor_order(
+    ready=(), *, go_included=False, task_text=None, internal_allowed=False
+):
     """Suggest the first eligible route using caller-supplied readiness."""
     rows = [{"id": name, "adapter": adapter} for name, adapter in EXECUTOR_ORDER]
     selected = next(
         (
             name
             for name, _ in EXECUTOR_ORDER
-            if name in ready and (name != "opencode-go" or go_included)
+            if name in ready
+            and (name != "opencode-go" or go_included)
+            and (internal_allowed or name not in INTERNAL_ONLY_EXECUTORS)
         ),
         None,
     )
@@ -1448,6 +1478,9 @@ def main(argv=None):
     qa_mode.add_argument("--verify-result", type=Path)
     q.add_argument("--skill-dir", type=Path)
     q.add_argument("--binary", default="yty-qa")
+    q.add_argument(
+        "--prepared", type=Path, help="Prepared task packet required to verify a result"
+    )
     a = parser.parse_args(argv)
     try:
         if a.command == "executors":
@@ -1475,9 +1508,18 @@ def main(argv=None):
                     binary=a.binary,
                 )
             else:
+                if a.prepared is None:
+                    print(
+                        json.dumps({"status": "BLOCKED", "error": "PREPARED_REQUIRED"}),
+                        file=sys.stderr,
+                    )
+                    return 2
                 result = qa_integration.verify_result(
-                    unique_json(read(absolute(a.verify_result)))
+                    unique_json(read(absolute(a.verify_result))),
+                    prepared=unique_json(read(absolute(a.prepared))),
                 )
+                if result.get("status") != "VERIFIED":
+                    return 2
         elif a.command == "task":
             request = unique_json(read(absolute(a.request)))
             if a.resume_from is not None:

@@ -88,11 +88,11 @@ SHA-256 каталога (кроме самого CHECKSUMS). Не доказы�
 | `PROMPT_LITE.md` | `f5aa811b392655c3fd28dcf6e12f247f24735bd7379c7f31e46f987276fca4f0` |
 | `PROMPT_ROUTER.md` | `1f22789b02ff5688da27303f9b953cd7abb794afd990ef02d6324e7bea4eedc6` |
 | `RELIABILITY_CONTRACT.md` | `8b86524d37817070cbbaa3531eab0e5fc248eca2df44db240a810e58d93985f0` |
-| `SKILL.md` | `fa6db3444cbf72416d5a679b134132d0aea4c233bbdbc1e8bef36d8529ebce19` |
+| `SKILL.md` | `6d5e6050a0889925898d15f8c5e4e31a00b717cd449d06916fab5eabf10a705c` |
 | `UNIVERSAL_AI_ADAPTERS.md` | `dba5dbc1e976c99fb19b081bc3945c1e816941fe3495b413e13233d523e92f9a` |
 | `UNIVERSAL_FALLBACK.md` | `2969753c9a71c9bc1755b53e44f3b2dfaadbc2b8988c6fecc7d0dc607386bee8` |
 | `YTY_MASTER_AI_PROJECT_PROTOCOL.md` | `0c2a6e42fd1d9330895a8f1e905e534de9ee68043ff5706af14a128eb3deb514` |
-| `adapter_engine.py` | `c30de2c2666f671c2c1a2d32b713bc7ae9681d1a8603a56425f62636f57066ff` |
+| `adapter_engine.py` | `7aca00304896dedfc2bbdbde36805a3b8c4d8c46bbf77e221d6e1f808b967256` |
 | `capability_engine.py` | `a9c59cae6adc4973cfed88c67de82c5ca2f7bf649942633e7fe7312443e73145` |
 | `check_catalog.py` | `c84e27132833dd016e51cc821e39b935875229d9d62c6d7f1d795cb10e461665` |
 | `reliability_engine.py` | `6a2a8525654fe248cff776ab1c408bcb6fab795938e8d40d5788b8e0b7af5309` |

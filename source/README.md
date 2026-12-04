@@ -28,7 +28,7 @@ YTY UNIVERSAL supplies rules and a connection contract; it does not contain a se
     python -B prompts/adapter_engine.py qa --probe
     python -B prompts/adapter_engine.py qa --alias "QA FALSE POSITIVE"
     python -B prompts/adapter_engine.py qa --prepare-task request.json
-    python -B prompts/adapter_engine.py qa --verify-result result.json
+    python -B prompts/adapter_engine.py qa --verify-result result.json --prepared packet.json
 
 The same operations remain available through `python -B qa_integration.py` for direct bridge use.
 

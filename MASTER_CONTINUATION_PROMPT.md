@@ -46,10 +46,10 @@
 
 ## 4. Текущий этап и последний подтверждённый checkpoint
 
-- **Версия / статус:** `v4.2.1 QA_E2E_PREVIEW / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / QA_SKILL_V1.1.0_PINNED` (локальный MVP готов, **не канонический выпуск**).
-- **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_QA_E2E_PREVIEW.zip`
-  - Размер: `574 784` байт
-  - SHA-256: `4616ec586ce2f872ed409f9e1b662e38188804f45f4cf8071e2268356c21dd55`
+- **Версия / статус:** `v4.2.1 QA_REVIEW_FIX_PREVIEW / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / FALSE_PASS_PATH_CLOSED` (локальный MVP готов, **не канонический выпуск**).
+- **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`
+  - Размер: `576 181` байт
+  - SHA-256: `6141c37fb4f24b0c532d177c7836f62d3654b49dd41270f6a4353ba3b97477f6`
   - Состав: `113` записей, CRC OK, `112` хешей `EVIDENCE_MANIFEST.json`, чистая распаковка с установкой `VERIFIED` → `NO_CHANGES`. Отличается от архивного `REL07_VERIFIED_PREVIEW.zip` только правкой строки 45 в `source/README.md` и её хешем в `source/EVIDENCE_MANIFEST.json`.
 - **Подтверждённые проверки (повторять только при изменении кода/сборки):**
   - **Windows (Developer Mode `AllowDevelopmentWithoutDevLicense=1`):** `python -B run_checks.py --junit ../windows-rc-readme-fix-junit.xml` → **136/136 PASS, 0 ошибок, 0 пропусков, `exit 0`** (JUnit SHA-256 `e1cbeab277bd4b4ca91064d612a0f1467a83dbaddbddb202b0de768fc315ade1`). Ранее `windows-rel07-verified-junit.xml` — **136/136 PASS, 0 пропусков, `exit 0`**, `10/10 RTM PASS`.
@@ -124,7 +124,7 @@ python -B D:\SSD-HDD\QA\YTY_Project\tools\sync_report_skill.py --project YTY-Uni
 **RESTORE → SELECT → PLAN → IMPLEMENT → TEST → FIX → VERIFY → SAVE → DONE → NEXT**
 
 Правила:
-- Продолжай разработку строго с последнего подтверждённого checkpoint (`YTY_UNIVERSAL_v4.2.1_QA_E2E_PREVIEW.zip`), **не начинай проект заново**.
+- Продолжай разработку строго с последнего подтверждённого checkpoint (`YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`), **не начинай проект заново**.
 - Не меняй согласованную архитектуру без основания и согласования; не удаляй ранее утверждённые функции.
 - Самостоятельно принимай технические решения в пределах разрешённого scope: пиши код, исправляй ошибки, запускай необходимые тесты и сборки, **не спрашивая подтверждения на каждый промежуточный шаг**.
 - После фиксации результата автоматически переходи к следующей утверждённой задаче.

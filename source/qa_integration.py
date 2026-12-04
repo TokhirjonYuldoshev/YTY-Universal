@@ -14,10 +14,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
 SKILL_VERSION = "1.1.0"
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
 SKILL_MANIFEST_SHA = "707a5c4b325347b420e8e5a8c8593d215fcb51e218099313dbf91287430b5e46"
 SKILL_DOC_COUNT = 24
 MANIFEST_NAME = "SHA256SUMS.txt"
@@ -62,7 +64,7 @@ QA_ALIASES = {
 }
 EVIDENCE_FIRST_ALIASES = {
     "QA EVIDENCE": "QA_EVIDENCE_ENGINE.md",
-    "QA STRICT": "QA_EVIDENCE_ENGINE.md",
+    "QA STRICT": "QA_AUTOPILOT.md",
     "QA REPRODUCE": "QA_BUG_REPRODUCTION.md",
     "QA FALSE POSITIVE": "QA_FALSE_POSITIVE_GATE.md",
     "QA VERIFY REPORT": "QA_REPORT_VALIDATOR.md",
@@ -121,6 +123,14 @@ def probe_skill(skill_dir: Path | None = None):
         if not line.strip():
             continue
         digest, name = line[:64], line[66:]
+        if "\\" in name:
+            return {
+                "status": "INVALID",
+                "skillVersion": SKILL_VERSION,
+                "skillDir": str(directory),
+                "documents": 0,
+                "mismatches": [name],
+            }
         if "/" in name:
             prefix, _, basename = name.rpartition("/")
             if prefix != directory.name:
@@ -225,7 +235,7 @@ def prepare_task(
         "task_id": task_id,
         "project_id": project_id,
         "target": target,
-        "scope": request.get("scope", "read-only"),
+        "scope": "read-only",
         "permission_receipt_ref": request.get("permission_receipt_ref"),
         "mode": route["alias"],
         "required_gates": list(REQUIRED_GATES),
@@ -251,14 +261,46 @@ def prepare_task(
     return packet
 
 
-def verify_result(result: dict, *, runtime_status: str = "AVAILABLE"):
-    """Fail-closed result check. Runtime absence can never become PASS."""
+def verify_result(result, *, prepared=None, runtime_status=None):
+    """Fail-closed result check bound to a prepared task.
+
+    Runtime availability comes from the prepared packet, never from the result
+    being verified. Without a binding no PASS is possible.
+    """
     if not isinstance(result, dict) or result.get("schema_version") != 1:
         return {"status": "INVALID", "reason": "SCHEMA_REJECTED", "pass": False}
+    if not isinstance(prepared, dict):
+        return {"status": "INVALID", "reason": "PREPARED_REQUIRED", "pass": False}
+    if prepared.get("execution_authorized") is not False:
+        return {"status": "INVALID", "reason": "PREPARED_AUTH_INVALID", "pass": False}
+    for field in ("task_id", "runtime_status", "skill_version", "skill_sha256"):
+        if not prepared.get(field):
+            return {"status": "INVALID", "reason": "PREPARED_INCOMPLETE", "pass": False}
+    binding = (
+        ("task_id", "task_id"),
+        ("mode", "mode"),
+        ("skill_version", "skill_version"),
+        ("skill_sha256", "skill_sha256"),
+        ("runtime_version", "runtime_version"),
+    )
+    for result_field, prepared_field in binding:
+        observed = result.get(result_field)
+        if observed is None:
+            continue
+        expected = prepared.get(prepared_field)
+        if result_field == "runtime_version":
+            matched = isinstance(expected, str) and str(observed) in expected
+        else:
+            matched = observed == expected
+        if not matched:
+            return {"status": "INVALID", "reason": "BINDING_MISMATCH", "pass": False}
     verdict = result.get("verdict")
     if verdict not in KNOWN_VERDICTS:
         return {"status": "INVALID", "reason": "VERDICT_UNKNOWN", "pass": False}
-    if runtime_status != "AVAILABLE" and verdict == "PASS":
+    observed_runtime = prepared["runtime_status"]
+    if runtime_status is not None and runtime_status != observed_runtime:
+        return {"status": "INVALID", "reason": "RUNTIME_STATUS_MISMATCH", "pass": False}
+    if observed_runtime != "AVAILABLE" and verdict == "PASS":
         return {
             "status": "FALSE_PASS_BLOCKED",
             "reason": "RUNTIME_UNAVAILABLE",
@@ -272,7 +314,7 @@ def verify_result(result: dict, *, runtime_status: str = "AVAILABLE"):
             not isinstance(item, dict)
             or not isinstance(item.get("path"), str)
             or not isinstance(item.get("sha256"), str)
-            or len(item["sha256"]) != 64
+            or SHA256_RE.fullmatch(item["sha256"]) is None
         ):
             return {
                 "status": "INVALID",
@@ -321,8 +363,13 @@ def main(argv=None):
     mode.add_argument("--alias")
     parser.add_argument("--skill-dir", type=Path)
     parser.add_argument("--binary", default=QA_BINARY)
+    parser.add_argument(
+        "--prepared", type=Path, help="Prepared task packet required to verify a result"
+    )
     args = parser.parse_args(argv)
     try:
+        if args.verify_result and args.prepared is None:
+            raise QAIntegrationError("PREPARED_REQUIRED")
         if args.probe:
             out = {
                 "status": "PROBED",
@@ -338,14 +385,15 @@ def main(argv=None):
             out = prepare_task(request, skill_dir=args.skill_dir, binary=args.binary)
         else:
             result = json.loads(args.verify_result.read_text(encoding="utf-8"))
-            out = verify_result(
-                result, runtime_status=result.get("runtime_status", "AVAILABLE")
-            )
+            prepared = json.loads(args.prepared.read_text(encoding="utf-8"))
+            out = verify_result(result, prepared=prepared)
         print(json.dumps(out, indent=2, ensure_ascii=False))
+        if args.verify_result:
+            return 0 if out.get("status") == "VERIFIED" else 2
         return 0
     except (QAIntegrationError, ValueError, OSError) as exc:
         print(json.dumps({"status": "BLOCKED", "error": str(exc)}), file=sys.stderr)
-        return 1
+        return 2 if str(exc) == "PREPARED_REQUIRED" else 1
 
 
 if __name__ == "__main__":

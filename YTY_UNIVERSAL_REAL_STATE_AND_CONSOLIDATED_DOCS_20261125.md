@@ -10,6 +10,8 @@
 
 ## Актуальный checkpoint 2026-12-05 (Asia/Tashkent) — RC_DOCS_FIX
 
+**PRIVATE_GITHUB_SYNCED / QA_CLI_PREVIEW.** По явному разрешению владельца выполнен push в приватный репозиторий: `LOCAL = REMOTE = 07b4858e6ae5c88fe210db71a24226abdb2c0d26`. Orchestrator и QA ENGINE не изменялись.
+
 **QA_CLI_PREVIEW / QA_BRIDGE_FIRST_CLASS_CLI / NO_PUSH.** QA-мост выведен в стандартный CLI: `adapter_engine.py qa --probe|--alias|--prepare-task|--verify-result`; обновлены исходные документы и новый CLI-тест. Windows 148/148 PASS, Linux Docker 148 тестов с 4 skip, каталог 93/61/10/66/92. ZIP `YTY_UNIVERSAL_v4.2.1_QA_CLI_PREVIEW.zip`, 573225 байт, SHA-256 `0e9fd5aef8a890393a0ed1dcb27e90260b1f3078eb57535cd3bfa3b907fbc6ab`. Push не выполнялся.
 
 **QA_BRIDGE_V2_PREVIEW / CANONICAL_DOCS_UPDATED / NO_PUSH.** Обновлены канонические исходные документы QA-моста (`source/README.md`, `source/CHANGELOG.md`, `source/prompts/SKILL.md`) и `MASTER_CONTINUATION_PROMPT.md`; добавлены 2 теста runtime-ветки: 10/10 QA-тестов, Windows 147/147 PASS, Linux Docker 147 тестов с 4 skip, каталог 93/61/10/66/92 без изменений. ZIP `YTY_UNIVERSAL_v4.2.1_QA_BRIDGE_V2_PREVIEW.zip`, 572514 байт, SHA-256 `fce9517b8b44d0730773f35939e267717bb999ed212c2d6e476e4495dbfcfd37`. Push не выполнялся.

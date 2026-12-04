@@ -915,6 +915,16 @@ class ContractTests(unittest.TestCase):
             "opencode-go",
         )
 
+    def test_task_aware_fallback_plan_is_read_only(self):
+        result = a.executor_order(task_text="Fix the traceback")
+        fallback = result["fallbackPlan"]
+        self.assertEqual(fallback["capability"], "fix")
+        self.assertEqual(fallback["attempts"][0]["tier"], "INTERNAL_ONLY")
+        self.assertEqual(fallback["attempts"][1]["tier"], "GO_SUBSCRIPTION")
+        self.assertFalse(fallback["executionAuthorized"])
+        self.assertFalse(fallback["projectWritesAllowed"])
+        self.assertEqual(len(fallback["attempts"]), 12)
+
     def test_verify_prepared_packet_checks_pin_and_metadata(self):
         expected = self.envelope()
         pin = expected["catalog_sha256"]

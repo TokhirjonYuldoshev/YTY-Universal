@@ -1288,7 +1288,71 @@ def verify_prepared_packet(packet, expected, catalog_pin):
     }
 
 
-def executor_order(ready=(), *, go_included=False):
+FALLBACK_KEYWORDS = {
+    "fix": ("fix", "bug", "error", "traceback", "repair", "patch"),
+    "validation": ("review", "audit", "verify", "test", "qa", "check"),
+    "ui": ("ui", "frontend", "css", "layout", "accessib"),
+    "architecture": ("architecture", "design", "migration", "schema"),
+    "complex": ("complex", "refactor", "optimize", "deep", "research"),
+}
+FALLBACK_TIERS = {
+    "opencode": "INTERNAL_ONLY",
+    "opencode-go": "GO_SUBSCRIPTION",
+    "codex": "OTHER_SUBSCRIPTION",
+    "antigravity": "OTHER_SUBSCRIPTION",
+    "claude-code": "OTHER_SUBSCRIPTION",
+    "chatgpt": "OTHER_SUBSCRIPTION",
+    "gemini-chat": "OTHER_SUBSCRIPTION",
+    "groq": "OTHER_SUBSCRIPTION",
+    "gemini-cli": "OTHER_SUBSCRIPTION",
+    "cursor": "OTHER_SUBSCRIPTION",
+    "github-copilot": "OTHER_SUBSCRIPTION",
+    "local-ai": "LOCAL",
+}
+TIER_ORDER = {
+    "INTERNAL_ONLY": 0,
+    "GO_SUBSCRIPTION": 1,
+    "OTHER_SUBSCRIPTION": 2,
+    "LOCAL": 3,
+}
+
+
+def task_capability(task_text):
+    if not isinstance(task_text, str) or not task_text.strip():
+        return "general"
+    lowered = task_text.casefold()
+    scored = [
+        (sum(lowered.count(word) for word in words), -index, cap)
+        for index, (cap, words) in enumerate(FALLBACK_KEYWORDS.items())
+    ]
+    best = max(scored)
+    return best[2] if best[0] > 0 else "general"
+
+
+def fallback_plan(task_text):
+    """Task-aware fallback order. Decision only; no network and no dispatch."""
+    capability = task_capability(task_text)
+    ordered = sorted(
+        EXECUTOR_ORDER,
+        key=lambda pair: (TIER_ORDER[FALLBACK_TIERS[pair[0]]], pair[0]),
+    )
+    return {
+        "capability": capability,
+        "attempts": [
+            {
+                "index": index,
+                "id": name,
+                "tier": FALLBACK_TIERS[name],
+                "adapter": adapter,
+            }
+            for index, (name, adapter) in enumerate(ordered, 1)
+        ],
+        "executionAuthorized": False,
+        "projectWritesAllowed": False,
+    }
+
+
+def executor_order(ready=(), *, go_included=False, task_text=None):
     """Suggest the first eligible route using caller-supplied readiness."""
     rows = [{"id": name, "adapter": adapter} for name, adapter in EXECUTOR_ORDER]
     selected = next(
@@ -1305,6 +1369,7 @@ def executor_order(ready=(), *, go_included=False):
         "readiness": "CALLER_SUPPLIED",
         "externalEgressUnavailable": list(INTERNAL_ONLY_EXECUTORS),
         "execution_authorized": False,
+        "fallbackPlan": fallback_plan(task_text) if task_text is not None else None,
     }
 
 
@@ -1371,10 +1436,16 @@ def main(argv=None):
         action="store_true",
         help="Caller confirms included Go usage and no extra spend",
     )
+    e.add_argument(
+        "--task",
+        help="Task text for a task-aware, read-only fallback plan",
+    )
     a = parser.parse_args(argv)
     try:
         if a.command == "executors":
-            result = executor_order(a.ready, go_included=a.go_included)
+            result = executor_order(
+                a.ready, go_included=a.go_included, task_text=a.task
+            )
         elif a.command == "task":
             request = unique_json(read(absolute(a.request)))
             if a.resume_from is not None:

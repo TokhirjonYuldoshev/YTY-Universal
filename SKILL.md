@@ -20,7 +20,7 @@ YTY UNIVERSAL — переносимый стандарт AI-разработк�
 
 Для ручной проверки выбери `yty-status` и режим Request Review. Запроси чтение LATEST_REPORT.md и сводку из трёх пунктов. Ручной прогон подтверждён в Antigravity. Автоматический пилот Orchestrator проверяется отдельно.
 
-Для смены регистра имени принадлежащего установщику файла или каталога используй закреплённый snapshot и `--allow-retired-paths`. При прерывании используй `--recover-from` с тем же pin. Текущий ZIP `YTY_UNIVERSAL_v4.2.1_GO_FIRST_PREVIEW.zip` (564602 байт, SHA-256 `223693c77f62fe78968865936c7c4b636761b659113a07589b258d2a79c523b8`) и отчёт Windows `windows-go-first-junit.xml` (136/136 PASS, exit 0) указаны в CURRENT. Архивные checkpoint — `YTY_UNIVERSAL_v4.2.1_RC_DOCS_FIX_PREVIEW.zip`, `YTY_UNIVERSAL_v4.2.1_REL07_VERIFIED_PREVIEW.zip`.
+Для смены регистра имени принадлежащего установщику файла или каталога используй закреплённый snapshot и `--allow-retired-paths`. При прерывании используй `--recover-from` с тем же pin. Текущий ZIP `YTY_UNIVERSAL_v4.2.1_AUTO_FALLBACK_PREVIEW.zip` (565462 байт, SHA-256 `f34153f134c1125a55dd4ac68c85f7f853965c3f9bd6197a30b38306ae65a156`) и отчёт Windows `windows-auto-fallback-junit.xml` (137/137 PASS, exit 0) указаны в CURRENT. Для task-aware цепочки используй `executors --task <текст>`: 12 попыток, `executionAuthorized=false`. Архивные checkpoint — `YTY_UNIVERSAL_v4.2.1_RC_DOCS_FIX_PREVIEW.zip`, `YTY_UNIVERSAL_v4.2.1_REL07_VERIFIED_PREVIEW.zip`.
 
 При передаче утверждённой карточки в Work Queue используй `execution_queue` из проверенной политики Orchestrator. Запись должна быть запланирована и привязана к SHA утверждённых байтов карточки. Отмена сохраняется при повторном импорте.
 

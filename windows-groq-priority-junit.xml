@@ -1,0 +1,378 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="YTY Universal local regression" tests="136" failures="0" errors="30" skipped="0"><testcase classname="test_adapters.ContractTests" name="test_all_60_modes" time="11.343004" /><testcase classname="test_adapters.ContractTests" name="test_all_shortcuts" time="2.508863" /><testcase classname="test_adapters.ContractTests" name="test_cli_can_emit_schema_one_prepared_receipt" time="0.350369" /><testcase classname="test_adapters.ContractTests" name="test_cli_prepared_not_sent" time="0.361906" /><testcase classname="test_adapters.ContractTests" name="test_cli_verifies_prepared_handoff_with_independent_inputs" time="1.750215" /><testcase classname="test_adapters.ContractTests" name="test_deterministic" time="0.386029" /><testcase classname="test_adapters.ContractTests" name="test_duplicate_json" time="0.000162" /><testcase classname="test_adapters.ContractTests" name="test_envelope_read_only" time="0.143351" /><testcase classname="test_adapters.ContractTests" name="test_executor_priority_and_go_gate" time="0.000080" /><testcase classname="test_adapters.ContractTests" name="test_fileless_cli_keeps_task_data_outside_instructions" time="0.477711" /><testcase classname="test_adapters.ContractTests" name="test_fileless_export_uses_selected_mode_and_context" time="2.066602" /><testcase classname="test_adapters.ContractTests" name="test_offline" time="0.130835" /><testcase classname="test_adapters.ContractTests" name="test_quota_handoff_blocks_unknown_outcome_or_changed_context" time="1.625401" /><testcase classname="test_adapters.ContractTests" name="test_quota_handoff_prepares_pinned_next_revision" time="0.849204" /><testcase classname="test_adapters.ContractTests" name="test_read_only_even_with_write_capability" time="0.162977" /><testcase classname="test_adapters.ContractTests" name="test_unknown_and_invalid_fields" time="1.461891" /><testcase classname="test_adapters.ContractTests" name="test_verify_prepared_packet_checks_pin_and_metadata" time="0.182692" /><testcase classname="test_adapters.NativeTests" name="test_additive_migration_creates_and_recovers_only_missing_path" time="2.050902" /><testcase classname="test_adapters.NativeTests" name="test_all_existing_unowned_no_adoption" time="0.862492" /><testcase classname="test_adapters.NativeTests" name="test_antigravity_can_use_disjoint_project_local_catalog" time="3.400359" /><testcase classname="test_adapters.NativeTests" name="test_antigravity_rollback_preserves_codex_skills" time="1.203493" /><testcase classname="test_adapters.NativeTests" name="test_apply_failure_retains_lock_and_rolls_back" time="0.305966" /><testcase classname="test_adapters.NativeTests" name="test_catalog_tamper" time="1.252841" /><testcase classname="test_adapters.NativeTests" name="test_conflict_blocks_all" time="0.324340" /><testcase classname="test_adapters.NativeTests" name="test_cursor_and_copilot_project_skill_locations" time="0.296014" /><testcase classname="test_adapters.NativeTests" name="test_gemini_commands_are_static_project_toml" time="2.227029" /><testcase classname="test_adapters.NativeTests" name="test_identical_unowned_preserved" time="0.952005" /><testcase classname="test_adapters.NativeTests" name="test_install_verify_idempotent_rollback_all" time="12.215298" /><testcase classname="test_adapters.NativeTests" name="test_installed_store_native" time="0.222269"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_adapters.py", line 737, in test_installed_store_native
+    install.apply(install.build_plan(root, BASE, ("Demo",)))
+                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_adapters.NativeTests" name="test_invalid_project" time="0.005488" /><testcase classname="test_adapters.NativeTests" name="test_lock_refused" time="0.179142" /><testcase classname="test_adapters.NativeTests" name="test_missing_owned_file_blocks_apply" time="0.892246" /><testcase classname="test_adapters.NativeTests" name="test_native_reference_no_copied_core" time="1.561887" /><testcase classname="test_adapters.NativeTests" name="test_owned_directory_case_migration_recovers_and_is_idempotent" time="2.319908" /><testcase classname="test_adapters.NativeTests" name="test_owned_filename_case_migration_recovers_and_is_idempotent" time="2.014466" /><testcase classname="test_adapters.NativeTests" name="test_pinned_previous_snapshot_migrates_legacy_template_bytes" time="3.661601" /><testcase classname="test_adapters.NativeTests" name="test_readonly_plan_all_platforms" time="1.461939" /><testcase classname="test_adapters.NativeTests" name="test_receipt_outside_path_refused" time="0.786192" /><testcase classname="test_adapters.NativeTests" name="test_retired_paths_require_opt_in_and_recover_after_removal" time="2.777873" /><testcase classname="test_adapters.NativeTests" name="test_rollback_modified_refused" time="0.618761" /><testcase classname="test_adapters.NativeTests" name="test_symlink_refused" time="0.383518" /><testcase classname="test_adapters.NativeTests" name="test_unsafe_path" time="1.242722" /><testcase classname="test_adapters.NativeTests" name="test_unsupported_platform" time="0.007988" /><testcase classname="test_adapters.NativeTests" name="test_update_cli_reconstructs_relocated_previous_catalog" time="2.777185" /><testcase classname="test_adapters.NativeTests" name="test_update_interruption_retains_verified_backup_and_blocks_retry" time="4.375738" /><testcase classname="test_adapters.NativeTests" name="test_update_refuses_unowned_template" time="2.085162" /><testcase classname="test_adapters.NativeTests" name="test_update_restores_after_atomic_replace_failure" time="2.397013" /><testcase classname="test_adapters.NativeTests" name="test_update_reuses_receipt_and_is_idempotent" time="14.452269" /><testcase classname="test_capabilities.LocalProbeTests" name="test_probe_does_not_infer_permission_or_quota" time="0.187880" /><testcase classname="test_capabilities.UniversalTests" name="test_adapter_no_file_mutation" time="0.004263" /><testcase classname="test_capabilities.UniversalTests" name="test_agent" time="0.000133" /><testcase classname="test_capabilities.UniversalTests" name="test_evidence_required" time="0.000118" /><testcase classname="test_capabilities.UniversalTests" name="test_exhausted_quota_pauses_agent_route_and_preserves_evidence" time="0.013193" /><testcase classname="test_capabilities.UniversalTests" name="test_fallback" time="0.000145" /><testcase classname="test_capabilities.UniversalTests" name="test_file_adapter" time="0.000072" /><testcase classname="test_capabilities.UniversalTests" name="test_inline_and_api" time="0.009229" /><testcase classname="test_capabilities.UniversalTests" name="test_invalid_profiles" time="0.000352" /><testcase classname="test_capabilities.UniversalTests" name="test_missing_path" time="0.000312" /><testcase classname="test_capabilities.UniversalTests" name="test_multi_agent" time="0.000133" /><testcase classname="test_capabilities.UniversalTests" name="test_offline_local_lite" time="0.000140" /><testcase classname="test_capabilities.UniversalTests" name="test_portable_context_modes_include_distinct_instruction_depths" time="0.010406" /><testcase classname="test_capabilities.UniversalTests" name="test_read_only_tools" time="0.000063" /><testcase classname="test_capabilities.UniversalTests" name="test_unknown" time="0.000052" /><testcase classname="test_capabilities.UniversalTests" name="test_unknown_quota_preserves_legacy_classification" time="0.000124" /><testcase classname="test_catalog.CatalogTests" name="test_broken_catalog_reference" time="1.386198" /><testcase classname="test_catalog.CatalogTests" name="test_budget_hard_limit" time="1.258061" /><testcase classname="test_catalog.CatalogTests" name="test_clean_read_only" time="1.274352" /><testcase classname="test_catalog.CatalogTests" name="test_common_sync" time="2.593946" /><testcase classname="test_catalog.CatalogTests" name="test_missing_mode" time="1.243917" /><testcase classname="test_catalog.CatalogTests" name="test_number_conflict" time="1.344415" /><testcase classname="test_catalog.CatalogTests" name="test_old_prompt_unchanged" time="1.151463" /><testcase classname="test_catalog.CatalogTests" name="test_prompt_quality_and_routing_consistency" time="65.845528" /><testcase classname="test_catalog.CatalogTests" name="test_ready_required" time="1.271112" /><testcase classname="test_catalog.CatalogTests" name="test_tamper" time="1.305744" /><testcase classname="test_install.InstallerTests" name="test_bundle_integrity" time="0.217565"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 42, in test_bundle_integrity
+    def test_bundle_integrity(self): self.assertEqual(len(x.load_bundle(BASE)[1]),93)
+                                                          ~~~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_bundle_tamper" time="1.554873" /><testcase classname="test_install.InstallerTests" name="test_changed_after_plan" time="0.202657"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 92, in test_changed_after_plan
+    p=self.plan(['Project A']); self.agents.write_text('new user edit')
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_discovery_and_read_only" time="0.209282"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 44, in test_discovery_and_read_only
+    p=self.plan(); self.assertEqual([a.name for a in p['candidates']],['Project A','Project B']); self.assertFalse((self.root/'AI-STANDARD').exists()); self.assertEqual(self.agents.read_bytes(),self.original)
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_docs_only_requires_review" time="0.243594"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 157, in test_docs_only_requires_review
+    p=self.plan(all=True); r=next(r for r in p['inventory'] if r['id']=='DocsProject'); self.assertTrue(r['review_required']); self.assertNotIn(n,p['selected'])
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_downgrade" time="0.209947"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 74, in test_downgrade
+    p=self.plan(); x.apply(p); f=p['store']/x.STATE; m=json.loads(f.read_text()); m['version']='99.0'; f.write_text(json.dumps(m))
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_drift" time="0.183768"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 58, in test_drift
+    p=self.plan(); x.apply(p); f=p['store']/'SKILL.md'; f.write_text('local change')
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_exclusions" time="0.232045"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 134, in test_exclusions
+    self.assertEqual(len(self.plan()['candidates']),2)
+                         ~~~~~~~~~^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_existing_agents_case_alias_is_preserved" time="0.160005"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 37, in test_existing_agents_case_alias_is_preserved
+    x.apply(self.plan(names=['Project A']))
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_explicit_all" time="0.200425"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 50, in test_explicit_all
+    x.apply(self.plan(all=True)); self.assertTrue((self.other/'AGENTS.md').exists()); self.assertEqual(len(self.plan(all=True)['changes']),0)
+            ~~~~~~~~~^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_invalid_encoding" time="0.228189" /><testcase classname="test_install.InstallerTests" name="test_inventory_cli_is_read_only" time="0.035128" /><testcase classname="test_install.InstallerTests" name="test_lock" time="0.213506"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 109, in test_lock
+    p=self.plan(); p['standard'].mkdir(); lock=p['standard']/'.yty-install.lock'; lock.mkdir()
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_missing_managed_file" time="0.194597"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 102, in test_missing_managed_file
+    p=self.plan(); x.apply(p); (p['store']/'SKILL.md').unlink()
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_modified_marker" time="0.219426" /><testcase classname="test_install.InstallerTests" name="test_nested_and_non_git_inventory" time="0.219058"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 117, in test_nested_and_non_git_inventory
+    p=self.plan(); rows={r['id']:r for r in p['inventory']}
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_nested_subproject_review" time="0.206859"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 126, in test_nested_subproject_review
+    p=self.plan(all=True); rows={r['id']:r for r in p['inventory']}
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_override" time="0.215005" /><testcase classname="test_install.InstallerTests" name="test_partial_inventory_blocks_all" time="0.183923"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 149, in test_partial_inventory_blocks_all
+    self.assertFalse(self.plan()['complete'])
+                     ~~~~~~~~~^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_refuse_managed_file_removal" time="0.226126"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 105, in test_refuse_managed_file_removal
+    p=self.plan(); x.apply(p); f=p['store']/x.STATE; m=json.loads(f.read_text()); m['files']['OLD.md']=x.sha(b'old'); f.write_bytes(x.json_bytes(m)); (p['store']/'OLD.md').write_bytes(b'old')
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_registry_and_new_project" time="0.225869"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 136, in test_registry_and_new_project
+    p=self.plan(['Project A']); x.apply(p); f=p['registry']; r=json.loads(f.read_text()); rows={e['id']:e for e in r['projects']}
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_registry_drift" time="0.195701"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 141, in test_registry_drift
+    p=self.plan(); x.apply(p); p['registry'].write_text('user edit')
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_registry_missing_blocks_update" time="0.190512"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 159, in test_registry_missing_blocks_update
+    p=self.plan(); x.apply(p); p['registry'].unlink()
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_rollback" time="0.206271"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 83, in test_rollback
+    p=self.plan(['Project A']); old=x.atomic
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_selected_install_and_idempotence" time="0.219340"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 48, in test_selected_install_and_idempotence
+    p=self.plan(['Project A']); backup=x.apply(p); a=self.agents.read_bytes(); self.assertTrue(a.startswith(self.original)); self.assertEqual(a.count(x.BEGIN.encode()),1); self.assertTrue(b'\r\n' in a); self.assertFalse((self.other/'AGENTS.md').exists()); self.assertEqual(len(self.plan(['Project A'])['changes']),0); self.assertEqual((self.secret/'do-not-touch.txt').read_text(),'sentinel'); self.assertEqual(json.loads((backup/'journal.json').read_text())['status'],'VERIFIED')
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_shared_only" time="0.247051"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 46, in test_shared_only
+    p=self.plan(); x.apply(p); self.assertEqual(self.agents.read_bytes(),self.original); self.assertFalse((self.other/'AGENTS.md').exists()); self.assertEqual(len(self.plan()['changes']),0)
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_symlink" time="0.223149"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 80, in test_symlink
+    self.assertEqual(len(self.plan()['skipped']),1)
+                         ~~~~~~~~~^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_unicode_cli_json_with_legacy_console_encoding" time="0.369047"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 23, in test_unicode_cli_json_with_legacy_console_encoding
+    result = subprocess.run(
+        [sys.executable, '-B', str(BASE/'install.py'), '--root', str(self.root),
+    ...&lt;2 lines&gt;...
+        capture_output=True,
+    )
+  File "C:\Users\YTY\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\YTY\\AppData\\Local\\Programs\\Python\\Python314\\python.exe', '-B', 'D:\\SSD-HDD\\QA\\YTY_Project\\GitHub\\YTY-Universal\\source\\install.py', '--root', 'C:\\Users\\YTY\\AppData\\Local\\Temp\\tmp0x_2vvt8\\root', '--project', 'Project Приемка']' returned non-zero exit status 1.
+</error></testcase><testcase classname="test_install.InstallerTests" name="test_unknown_selection" time="0.008609" /><testcase classname="test_install.InstallerTests" name="test_unmanaged" time="0.197532" /><testcase classname="test_install.InstallerTests" name="test_unmanaged_registry" time="0.206268" /><testcase classname="test_install.InstallerTests" name="test_update_preserves_existing_rules" time="0.192651"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 96, in test_update_preserves_existing_rules
+    p=self.plan(['Project A']); x.apply(p); store=p['store']; f=store/'SKILL.md'; old=b'previous managed standard'; f.write_bytes(old)
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_install.py", line 16, in plan
+    def plan(self, names=(), all=False): return x.build_plan(self.root,BASE,names,all)
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_reliability.InstallerHardeningTests" name="test_installer_lock_blocks_native" time="0.201324"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_reliability.py", line 102, in setUp
+    self.t=tempfile.TemporaryDirectory();self.root=Path(self.t.name);self.project=self.root/'GitHub'/'Demo';self.project.mkdir(parents=True);(self.project/'package.json').write_text('{}');self.agents=self.project/'AGENTS.md';self.agents.write_bytes(b'# Owner\n');self.plan=install.build_plan(self.root,BASE,['Demo'])
+                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_reliability.InstallerHardeningTests" name="test_native_lock_blocks_installer" time="0.208074"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_reliability.py", line 102, in setUp
+    self.t=tempfile.TemporaryDirectory();self.root=Path(self.t.name);self.project=self.root/'GitHub'/'Demo';self.project.mkdir(parents=True);(self.project/'package.json').write_text('{}');self.agents=self.project/'AGENTS.md';self.agents.write_bytes(b'# Owner\n');self.plan=install.build_plan(self.root,BASE,['Demo'])
+                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_reliability.InstallerHardeningTests" name="test_partial_rollback_keeps_locks" time="0.194439"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_reliability.py", line 102, in setUp
+    self.t=tempfile.TemporaryDirectory();self.root=Path(self.t.name);self.project=self.root/'GitHub'/'Demo';self.project.mkdir(parents=True);(self.project/'package.json').write_text('{}');self.agents=self.project/'AGENTS.md';self.agents.write_bytes(b'# Owner\n');self.plan=install.build_plan(self.root,BASE,['Demo'])
+                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_reliability.InstallerHardeningTests" name="test_uncertain_write_restored" time="0.202383"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_reliability.py", line 102, in setUp
+    self.t=tempfile.TemporaryDirectory();self.root=Path(self.t.name);self.project=self.root/'GitHub'/'Demo';self.project.mkdir(parents=True);(self.project/'package.json').write_text('{}');self.agents=self.project/'AGENTS.md';self.agents.write_bytes(b'# Owner\n');self.plan=install.build_plan(self.root,BASE,['Demo'])
+                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_reliability.InstallerHardeningTests" name="test_unsafe_components" time="0.206656"><error>Traceback (most recent call last):
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\test_reliability.py", line 102, in setUp
+    self.t=tempfile.TemporaryDirectory();self.root=Path(self.t.name);self.project=self.root/'GitHub'/'Demo';self.project.mkdir(parents=True);(self.project/'package.json').write_text('{}');self.agents=self.project/'AGENTS.md';self.agents.write_bytes(b'# Owner\n');self.plan=install.build_plan(self.root,BASE,['Demo'])
+                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 207, in build_plan
+    m,data=load_bundle(base)
+           ~~~~~~~~~~~^^^^^^
+  File "D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source\install.py", line 83, in load_bundle
+    if any(sha(b)!=m['files'][n] for n,b in data.items()): raise InstallError('Bundle SHA-256 mismatch')
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+install.InstallError: Bundle SHA-256 mismatch
+</error></testcase><testcase classname="test_reliability.ReliabilityTests" name="test_ambiguous_paths" time="0.001750" /><testcase classname="test_reliability.ReliabilityTests" name="test_budget_cost_quota_account" time="0.001006" /><testcase classname="test_reliability.ReliabilityTests" name="test_budget_expiry_extra_usage" time="0.000860" /><testcase classname="test_reliability.ReliabilityTests" name="test_budget_missing" time="0.000560" /><testcase classname="test_reliability.ReliabilityTests" name="test_budget_not_reservation" time="0.000416" /><testcase classname="test_reliability.ReliabilityTests" name="test_budget_strict_integers" time="0.000431" /><testcase classname="test_reliability.ReliabilityTests" name="test_evidence_consistency" time="0.023920" /><testcase classname="test_reliability.ReliabilityTests" name="test_evidence_duplicate_entities" time="0.051971" /><testcase classname="test_reliability.ReliabilityTests" name="test_evidence_missing" time="0.011025" /><testcase classname="test_reliability.ReliabilityTests" name="test_evidence_skipped_failure" time="0.051893" /><testcase classname="test_reliability.ReliabilityTests" name="test_evidence_wrong_hash" time="0.013768" /><testcase classname="test_reliability.ReliabilityTests" name="test_file_bounded" time="0.006742" /><testcase classname="test_reliability.ReliabilityTests" name="test_file_hardlink" time="0.003918" /><testcase classname="test_reliability.ReliabilityTests" name="test_file_symlink" time="0.002492" /><testcase classname="test_reliability.ReliabilityTests" name="test_json_duplicate" time="0.001005" /><testcase classname="test_reliability.ReliabilityTests" name="test_memory_untrusted" time="0.000935" /><testcase classname="test_reliability.ReliabilityTests" name="test_owner_action_mismatch" time="0.001619" /><testcase classname="test_reliability.ReliabilityTests" name="test_owner_binding_not_authorization" time="0.000992" /><testcase classname="test_reliability.ReliabilityTests" name="test_owner_expiry_denial" time="0.001596" /><testcase classname="test_reliability.ReliabilityTests" name="test_owner_no_receipt" time="0.001432" /><testcase classname="test_reliability.ReliabilityTests" name="test_owner_unknown_fields" time="0.000933" /><testcase classname="test_reliability.ReliabilityTests" name="test_recovery_bad_state" time="0.001239" /><testcase classname="test_reliability.ReliabilityTests" name="test_recovery_terminal_revision" time="0.000854" /><testcase classname="test_reliability.ReliabilityTests" name="test_recovery_uncertain" time="0.000827" /><testcase classname="test_reliability.ReliabilityTests" name="test_rehearsal" time="0.027684" /></testsuite>

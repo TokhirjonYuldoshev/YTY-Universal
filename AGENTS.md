@@ -8,7 +8,7 @@
 
 ## Очерёдность исполнителей
 
-OpenCode → OpenCode Go → Codex → Antigravity → Claude Code → ChatGPT → Gemini Chat → Gemini CLI → Cursor → GitHub Copilot → локальный AI.
+OpenCode → OpenCode Go → Codex → Antigravity → Claude Code → ChatGPT → Gemini Chat → Groq → Gemini CLI → Cursor → GitHub Copilot → локальный AI.
 
 Порядок и выбор из готовых исполнителей проверяй командой python -B source/prompts/adapter_engine.py executors. OpenCode Go доступен в очереди после проверки включённого лимита и отсутствия доплат.
 

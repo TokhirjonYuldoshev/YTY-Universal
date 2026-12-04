@@ -2,6 +2,7 @@
 
 ## Working tree after RC_NEXT
 
+- Added Groq to the executor priority after Gemini Chat as an inline candidate, aligned with the YTY-Cloud-Orchestrator reserve chain.
 - Support case-only directory migration for owned native template paths with exact multi-component spelling verification, unowned-file preflight blocking, empty directory pruning, and interruption recovery.
 - Added automated prompt structure and 60-mode × 3-depth (LITE/STANDARD/FULL) portable routing consistency verification in `test_catalog.py`.
 

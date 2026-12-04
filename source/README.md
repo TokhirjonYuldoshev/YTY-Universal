@@ -19,7 +19,7 @@ Run the local priority command to read the order or suggest the first eligible r
     python -B prompts/adapter_engine.py executors
     python -B prompts/adapter_engine.py executors --ready antigravity --ready codex
 
-The order is OpenCode, OpenCode Go, Codex, Antigravity, Claude Code, ChatGPT, Gemini Chat, Gemini CLI, Cursor, GitHub Copilot and local AI. Supply --ready only after checking the client's availability and applicable limits. OpenCode Go is a provider in OpenCode. Pass --go-included only after confirming that an existing subscription covers the task without extra usage charges. The priority command neither authenticates users nor dispatches execution.
+The order is OpenCode, OpenCode Go, Codex, Antigravity, Claude Code, ChatGPT, Gemini Chat, Groq, Gemini CLI, Cursor, GitHub Copilot and local AI. Groq uses the inline adapter; it is a candidate and does not grant access by itself. Supply --ready only after checking the client's availability and applicable limits. OpenCode Go is a provider in OpenCode. Pass --go-included only after confirming that an existing subscription covers the task without extra usage charges. The priority command neither authenticates users nor dispatches execution.
 
 ### Antigravity project skills
 

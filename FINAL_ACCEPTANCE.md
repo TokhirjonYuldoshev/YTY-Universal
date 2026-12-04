@@ -6,17 +6,22 @@
 
 ## 1. Закреплённый артефакт
 
-- `YTY_UNIVERSAL_v4.2.1_RC_DOCS_FIX_PREVIEW.zip`
-- Размер: 563470 байт
-- SHA-256: `2f87bcd15b806587abab9393945d519d3ed303770f2fbd565f4544454bc69039`
+- `YTY_UNIVERSAL_v4.2.1_GROQ_PRIORITY_PREVIEW.zip`
+- Размер: 564355 байт
+- SHA-256: `2718bbec968e3d4758ee5d3957a9a937027304f86f6b0ddc502befeb407f3d69`
+- Архивный checkpoint: `YTY_UNIVERSAL_v4.2.1_RC_DOCS_FIX_PREVIEW.zip` (563470 байт, SHA-256 `2f87bcd15b806587abab9393945d519d3ed303770f2fbd565f4544454bc69039`)
 - 113 записей, CRC OK, 112 хешей в `source/EVIDENCE_MANIFEST.json`, `source/` побайтно совпадает с ZIP.
-- Отличается от архивного `YTY_UNIVERSAL_v4.2.1_REL07_VERIFIED_PREVIEW.zip` только правкой строки 45 в `source/README.md` и её evidence-хешем. Программная логика ядра не менялась.
+- Отличается от архивного `RC_DOCS_FIX_PREVIEW` добавлением `groq` в очередь исполнителей (`adapter_engine.py`, `test_adapters.py`, документация, CHECKSUMS, manifest, evidence). От `REL07_VERIFIED_PREVIEW` — дополнительно правкой строки 45 README.
 
 ## 2. Подтверждённые проверки
 
 | Проверка | Результат |
 |---|---|
+| `python -B source/prompts/adapter_engine.py executors` | 12 исполнителей, `groq` после `gemini-chat`, `execution_authorized=false` |
 | `python -B source/prompts/check_catalog.py` | 93 файла, 61 номерной промпт, 10 модулей, 66 команд, 92 SHA-256, exit 0 |
+| Windows `windows-groq-priority-verified-junit.xml` | **136/136 PASS**, exit 0 |
+| Linux Docker (из `GROQ_PRIORITY_PREVIEW.zip`) | **135/136 PASS**, 3/3 symlink, exit 0 |
+| Orchestrator `Run-Fast-Checks.cmd` | **613/613 PASS**, exit 0 |
 | Windows `python -B run_checks.py --junit ../windows-rc-readme-fix-junit.xml` (из `source`) | **136/136 PASS**, 0 ошибок, 0 пропусков, exit 0; JUnit SHA-256 `e1cbeab277bd4b4ca91064d612a0f1467a83dbaddbddb202b0de768fc315ade1` |
 | Linux Docker `python:3.12-slim`, `--network none`, tmpfs, из ZIP | `check_catalog.py` exit 0; **135/136 PASS**, 3/3 symlink PASS, 1 Windows-only пропуск, exit 0 |
 | Чистая распаковка на Windows | `VERIFIED` → `NO_CHANGES`, exit 0 |
@@ -36,13 +41,13 @@
 ## 4. Пакет для независимого аудита
 
 - `AUDIT_PACKET.json` — `task --portable-text`, `PREPARED_NOT_SENT`, `execution_authorized=false`, 6 документов.
-  SHA-256: `cbb324707f203e453f76b4abaf92d9c1a26b55fb3b74028e0e62228236ae65d7`
+  SHA-256: `369ae22b4bfdbf335b3fc95086e14ad97472e26d98aa7f979346da58611e3757`
 - `AUDIT_PACKET_VERIFICATION.json` — `AUDIT_PACKET_VERIFIED`, `errors=[]`.
 - Пакет не уполномочивает исполнение и не содержит секретов.
 
 ## 5. Чеклист независимой проверки (read-only)
 
-1. Скачать ZIP из доверенного источника и сверить SHA-256 `2f87bc…9039`.
+1. Скачать ZIP из доверенного источника и сверить SHA-256 `2718bb…4f3d69`.
 2. Проверить CRC всех записей, количество записей (113) и отсутствие symlink/encrypted/ambiguous путей.
 3. Пересчитать `sha256` каждого файла и сверить с `source/EVIDENCE_MANIFEST.json` (112 записей).
 4. Запустить `check_catalog.py` из распакованной копии; подтвердить 93/61/10/66/92 и exit 0.

@@ -62,6 +62,39 @@ class QAIntegrationTests(unittest.TestCase):
         self.assertEqual(packet["limits"]["retries"], 0)
         self.assertEqual(len(packet["required_gates"]), 6)
 
+    def test_runtime_available_path_with_local_stub(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stub = Path(folder) / "stub.py"
+            stub.write_text("print('yty-qa 1.1.0-stub')\n", encoding="utf-8")
+            runtime = qi.probe_runtime([sys.executable, str(stub)])
+            self.assertEqual(runtime["status"], "AVAILABLE")
+            self.assertIn("1.1.0-stub", runtime["runtimeVersion"])
+            self.assertNotEqual(qi.SKILL_VERSION, runtime["runtimeVersion"])
+            request = {
+                "task_id": "QA-TEST-002",
+                "project_id": "Demo",
+                "command": "QA STRICT",
+                "target": "local fixture",
+            }
+            if SNAPSHOT.is_dir():
+                packet = qi.prepare_task(
+                    request, skill_dir=SNAPSHOT, binary=[sys.executable, str(stub)]
+                )
+                self.assertEqual(packet["runtime_status"], "AVAILABLE")
+                self.assertIn("1.1.0-stub", packet["runtime_version"])
+                self.assertFalse(packet["execution_authorized"])
+
+    def test_pass_allowed_only_with_available_runtime(self):
+        result = {
+            "schema_version": 1,
+            "verdict": "PASS",
+            "artifacts": [{"path": "report.json", "sha256": "c" * 64}],
+            "limitations": ["local fixture"],
+        }
+        checked = qi.verify_result(result, runtime_status="AVAILABLE")
+        self.assertEqual(checked["status"], "VERIFIED")
+        self.assertTrue(checked["pass"])
+
     def test_runtime_unavailable_can_never_produce_pass(self):
         result = {
             "schema_version": 1,

@@ -151,11 +151,16 @@ def probe_skill(skill_dir: Path | None = None):
     }
 
 
-def probe_runtime(binary: str = QA_BINARY):
+def probe_runtime(binary: str | list[str] | tuple[str, ...] = QA_BINARY):
     """Discover an installed QA runtime locally. Never sends network traffic."""
+    command = (
+        [*binary, "--version"]
+        if isinstance(binary, (list, tuple))
+        else [binary, "--version"]
+    )
     try:
         result = subprocess.run(
-            [binary, "--version"],
+            command,
             capture_output=True,
             text=True,
             timeout=5,
@@ -193,7 +198,10 @@ def resolve_alias(command: str):
 
 
 def prepare_task(
-    request: dict, *, skill_dir: Path | None = None, binary: str = QA_BINARY
+    request: dict,
+    *,
+    skill_dir: Path | None = None,
+    binary: str | list[str] | tuple[str, ...] = QA_BINARY,
 ):
     """Build a version-1 QA task contract. No dispatch, no permission grant."""
     if not isinstance(request, dict):

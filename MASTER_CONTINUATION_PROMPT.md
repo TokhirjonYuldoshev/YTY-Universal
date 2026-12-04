@@ -46,10 +46,10 @@
 
 ## 4. Текущий этап и последний подтверждённый checkpoint
 
-- **Версия / статус:** `v4.2.1 GO_FIRST_PREVIEW / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / ORCHESTRATOR_PINNED / OPENCODE_GO_CONTRACT_PINNED` (локальный MVP готов, **не канонический выпуск**).
-- **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_GO_FIRST_PREVIEW.zip`
-  - Размер: `564 602` байт
-  - SHA-256: `223693c77f62fe78968865936c7c4b636761b659113a07589b258d2a79c523b8`
+- **Версия / статус:** `v4.2.1 QA_BRIDGE_V2_PREVIEW / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / QA_SKILL_V1.1.0_PINNED / NO_PUSH` (локальный MVP готов, **не канонический выпуск**).
+- **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_QA_BRIDGE_V2_PREVIEW.zip`
+  - Размер: `572 514` байт
+  - SHA-256: `fce9517b8b44d0730773f35939e267717bb999ed212c2d6e476e4495dbfcfd37`
   - Состав: `113` записей, CRC OK, `112` хешей `EVIDENCE_MANIFEST.json`, чистая распаковка с установкой `VERIFIED` → `NO_CHANGES`. Отличается от архивного `REL07_VERIFIED_PREVIEW.zip` только правкой строки 45 в `source/README.md` и её хешем в `source/EVIDENCE_MANIFEST.json`.
 - **Подтверждённые проверки (повторять только при изменении кода/сборки):**
   - **Windows (Developer Mode `AllowDevelopmentWithoutDevLicense=1`):** `python -B run_checks.py --junit ../windows-rc-readme-fix-junit.xml` → **136/136 PASS, 0 ошибок, 0 пропусков, `exit 0`** (JUnit SHA-256 `e1cbeab277bd4b4ca91064d612a0f1467a83dbaddbddb202b0de768fc315ade1`). Ранее `windows-rel07-verified-junit.xml` — **136/136 PASS, 0 пропусков, `exit 0`**, `10/10 RTM PASS`.
@@ -124,7 +124,7 @@ python -B D:\SSD-HDD\QA\YTY_Project\tools\sync_report_skill.py --project YTY-Uni
 **RESTORE → SELECT → PLAN → IMPLEMENT → TEST → FIX → VERIFY → SAVE → DONE → NEXT**
 
 Правила:
-- Продолжай разработку строго с последнего подтверждённого checkpoint (`YTY_UNIVERSAL_v4.2.1_GO_FIRST_PREVIEW.zip`), **не начинай проект заново**.
+- Продолжай разработку строго с последнего подтверждённого checkpoint (`YTY_UNIVERSAL_v4.2.1_QA_BRIDGE_V2_PREVIEW.zip`), **не начинай проект заново**.
 - Не меняй согласованную архитектуру без основания и согласования; не удаляй ранее утверждённые функции.
 - Самостоятельно принимай технические решения в пределах разрешённого scope: пиши код, исправляй ошибки, запускай необходимые тесты и сборки, **не спрашивая подтверждения на каждый промежуточный шаг**.
 - После фиксации результата автоматически переходи к следующей утверждённой задаче.

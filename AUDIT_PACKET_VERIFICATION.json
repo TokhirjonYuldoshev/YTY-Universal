@@ -1,0 +1,10 @@
+{
+  "status": "AUDIT_PACKET_VERIFIED",
+  "observedUtc": "2026-12-04T20:08:33.107952+00:00",
+  "packet": "AUDIT_PACKET.json",
+  "packetSha256": "cbb324707f203e453f76b4abaf92d9c1a26b55fb3b74028e0e62228236ae65d7",
+  "documentCount": 6,
+  "executionAuthorized": false,
+  "packetStatus": "PREPARED_NOT_SENT",
+  "errors": []
+}

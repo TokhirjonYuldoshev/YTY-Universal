@@ -1,0 +1,18 @@
+{
+  "status": "EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED",
+  "requirements": {
+    "REL-01": "PASS",
+    "REL-02": "PASS",
+    "REL-03": "PASS",
+    "REL-04": "PASS",
+    "REL-05": "PASS",
+    "REL-06": "PASS",
+    "REL-07": "PASS",
+    "REL-08": "PASS",
+    "REL-09": "PASS",
+    "REL-10": "PASS"
+  },
+  "tests": 107,
+  "execution_authorized": false,
+  "independent_verification": "NOT_ESTABLISHED"
+}

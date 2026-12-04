@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YTY Universal producer contract schema 1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/envelope"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "\\S",
+      "allOf": [
+        {
+          "not": {
+            "pattern": "[\\x00-\\x1f]"
+          }
+        }
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "task_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "project_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "checkpoint_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "budget_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "task": {
+          "type": "string",
+          "maxLength": 20000,
+          "pattern": "\\S"
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "context": {
+              "enum": [
+                "FULL",
+                "STANDARD",
+                "LITE",
+                "UNKNOWN"
+              ]
+            },
+            "locality": {
+              "enum": [
+                "LOCAL",
+                "CLOUD",
+                "UNKNOWN"
+              ]
+            },
+            "network": {
+              "enum": [
+                "ONLINE",
+                "OFFLINE",
+                "UNKNOWN"
+              ]
+            },
+            "capabilities": {
+              "type": "object",
+              "properties": {
+                "file_read": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "file_write": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "terminal": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "code_execution": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "browser": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "computer_control": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "internet_search": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "mcp": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "api": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "persistent_memory": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "git": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "github": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "delegate": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                },
+                "background": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "AVAILABLE",
+                        "UNAVAILABLE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": []
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            },
+            "quota": {
+              "enum": [
+                "AVAILABLE",
+                "EXHAUSTED",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "task_id",
+        "project_id",
+        "checkpoint_ref",
+        "scope_ref",
+        "budget_ref",
+        "revision",
+        "task",
+        "mode",
+        "profile"
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "task_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "project_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "checkpoint_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "budget_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "task": {
+          "type": "string",
+          "maxLength": 20000,
+          "pattern": "\\S"
+        },
+        "mode": {
+          "enum": [
+            "ACCESS-PERMISSIONS",
+            "ACCESSIBILITY-I18N",
+            "AI-BENCHMARK",
+            "AI-TOOL-MANAGEMENT",
+            "API-CONTRACTS",
+            "AUTO-INSTALLER",
+            "AUTO-REPAIR",
+            "AUTO-UPGRADE",
+            "AUTOPILOT",
+            "BACKUP-RECOVERY",
+            "BUSINESS-PRODUCT",
+            "CHAT-MIGRATION",
+            "CODE-REVIEW",
+            "CONTEXT-COMPRESSION",
+            "COST-OPTIMIZATION",
+            "CROSS-PLATFORM",
+            "DATA-MIGRATION",
+            "DATABASE-ENGINEERING",
+            "DEEP-RESEARCH",
+            "DEPLOYMENT",
+            "DISASTER-RECOVERY",
+            "DOCUMENTATION",
+            "END-TO-END-QA",
+            "ENVIRONMENT",
+            "EXECUTOR-TRANSFER",
+            "FULL-AUTOMATION",
+            "GITHUB",
+            "INCIDENT-POSTMORTEM",
+            "INDEPENDENT-VERIFICATION",
+            "INNOVATE",
+            "INSTALLER-UPDATER",
+            "LEARNING-MENTOR",
+            "LICENSE-COMPLIANCE",
+            "LIVE-MONITORING",
+            "MULTI-AGENT",
+            "MULTI-PROJECT",
+            "NETWORK-VPN",
+            "OPEN-SOURCE-INTELLIGENCE",
+            "PERFORMANCE",
+            "PORTFOLIO-PRESENTATION",
+            "PRODUCT-READINESS",
+            "PROJECT-AUDIT",
+            "PROJECT-CONTROL-CENTER",
+            "PROJECT-INIT",
+            "PROJECT-RESCUE",
+            "PROJECT-SYNERGY",
+            "PROMPT-ENGINEERING",
+            "REFACTORING",
+            "RELEASE",
+            "SECRETS-PRIVACY",
+            "SECURITY",
+            "SERVER-DEVOPS",
+            "SIMPLIFICATION",
+            "SKILL-ENGINEERING",
+            "SMART-INTEGRATION",
+            "TASK-GENERATOR",
+            "TECHNOLOGY-WATCH",
+            "TEST-ENGINEERING",
+            "UI-UX",
+            "VIDEO-CONTENT-ANALYSIS"
+          ]
+        },
+        "standard_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "catalog_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "capability_assessment": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            },
+            "modes": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "FULL",
+                  "STANDARD",
+                  "LITE",
+                  "CHAT_ONLY",
+                  "AGENT",
+                  "MULTI_AGENT",
+                  "LOCAL",
+                  "OFFLINE",
+                  "QUOTA_EXHAUSTED"
+                ]
+              }
+            },
+            "capabilities": {
+              "type": "object",
+              "properties": {
+                "file_read": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "file_write": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "terminal": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "code_execution": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "browser": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "computer_control": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "internet_search": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "mcp": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "api": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "persistent_memory": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "git": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "github": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "delegate": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "background": {
+                  "enum": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "UNKNOWN"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "file_read",
+                "file_write",
+                "terminal",
+                "code_execution",
+                "browser",
+                "computer_control",
+                "internet_search",
+                "mcp",
+                "api",
+                "persistent_memory",
+                "git",
+                "github",
+                "delegate",
+                "background"
+              ]
+            },
+            "permissions": {
+              "const": "NOT_EVALUATED"
+            },
+            "evidence_status": {
+              "const": "SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+            },
+            "network_policy": {
+              "enum": [
+                "NO_NETWORK",
+                "CHECK_SCOPE_AND_ACCESS"
+              ]
+            },
+            "fallback_required": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "file_read",
+                  "file_write",
+                  "terminal",
+                  "code_execution",
+                  "browser",
+                  "computer_control",
+                  "internet_search",
+                  "mcp",
+                  "api",
+                  "persistent_memory",
+                  "git",
+                  "github",
+                  "delegate",
+                  "background"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "version",
+            "modes",
+            "capabilities",
+            "permissions",
+            "evidence_status",
+            "network_policy",
+            "fallback_required"
+          ]
+        },
+        "instructions": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^[A-Z0-9_]+\\.md$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "sha256"
+            ]
+          }
+        },
+        "read_only_default": {
+          "type": "boolean"
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "permissions": {
+          "const": "NOT_EVALUATED"
+        },
+        "budget": {
+          "const": "NOT_EVALUATED"
+        },
+        "delivery": {
+          "const": "PREPARED_NOT_SENT"
+        },
+        "execution": {
+          "const": "NOT_RUN"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "task_id",
+        "project_id",
+        "checkpoint_ref",
+        "scope_ref",
+        "budget_ref",
+        "revision",
+        "task",
+        "mode",
+        "standard_version",
+        "catalog_sha256",
+        "capability_assessment",
+        "instructions",
+        "read_only_default",
+        "execution_authorized",
+        "permissions",
+        "budget",
+        "delivery",
+        "execution"
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^r[1-9][0-9]*$"
+        },
+        "project": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scope": {
+          "$ref": "#/$defs/identifier"
+        },
+        "evidence": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "catalog_sha256"
+            },
+            {
+              "const": "instructions_sha256"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "status": {
+          "const": "PREPARED_NOT_SENT"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "revision",
+        "project",
+        "version",
+        "scope",
+        "evidence",
+        "status"
+      ]
+    }
+  }
+}

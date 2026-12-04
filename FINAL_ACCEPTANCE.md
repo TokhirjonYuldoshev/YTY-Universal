@@ -1,0 +1,62 @@
+# YTY UNIVERSAL — итоговая локальная приёмка
+
+Дата: 2026-12-05 (Asia/Tashkent) · Статус: `LOCAL_RELEASE_CANDIDATE / PUBLICATION_PENDING_OWNER_APPROVAL`
+
+Это локальный финал. Канонический публичный выпуск **не выполнялся**: git/push/релиз требуют отдельного явного разрешения владельца.
+
+## 1. Закреплённый артефакт
+
+- `YTY_UNIVERSAL_v4.2.1_RC_DOCS_FIX_PREVIEW.zip`
+- Размер: 563470 байт
+- SHA-256: `2f87bcd15b806587abab9393945d519d3ed303770f2fbd565f4544454bc69039`
+- 113 записей, CRC OK, 112 хешей в `source/EVIDENCE_MANIFEST.json`, `source/` побайтно совпадает с ZIP.
+- Отличается от архивного `YTY_UNIVERSAL_v4.2.1_REL07_VERIFIED_PREVIEW.zip` только правкой строки 45 в `source/README.md` и её evidence-хешем. Программная логика ядра не менялась.
+
+## 2. Подтверждённые проверки
+
+| Проверка | Результат |
+|---|---|
+| `python -B source/prompts/check_catalog.py` | 93 файла, 61 номерной промпт, 10 модулей, 66 команд, 92 SHA-256, exit 0 |
+| Windows `python -B run_checks.py --junit ../windows-rc-readme-fix-junit.xml` (из `source`) | **136/136 PASS**, 0 ошибок, 0 пропусков, exit 0; JUnit SHA-256 `e1cbeab277bd4b4ca91064d612a0f1467a83dbaddbddb202b0de768fc315ade1` |
+| Linux Docker `python:3.12-slim`, `--network none`, tmpfs, из ZIP | `check_catalog.py` exit 0; **135/136 PASS**, 3/3 symlink PASS, 1 Windows-only пропуск, exit 0 |
+| Чистая распаковка на Windows | `VERIFIED` → `NO_CHANGES`, exit 0 |
+| Cloud Orchestrator `universal_resolver` | `UNIVERSAL_PACKAGE_VERIFIED`, 113 записей, manifest `state/universal-v4.2.1-rc-docs-fix-manifest.json` |
+| Cloud Orchestrator `Run-Fast-Checks.cmd` | **608/608 PASS**, 4 группы, exit 0 |
+| OpenCode Go `--probe-local` | `PINNED_GO_LOCAL_PROBE_VERIFIED`, офлайн, `$0` |
+| Отчёты `sync_report_skill.py --auto` / `--check` | exit 0, размеры и SHA-256 совпали |
+
+## 3. Живой пилот
+
+- Контракт: `YTY-Cloud-Orchestrator/tools/opencode_go_egress.py`, тесты `tests/test_opencode_go_egress.py` (9/9 PASS).
+- Закреплено: `https://opencode.ai/inference/go/openai/v1/chat/completions`, модель `deepseek-v4.1-flash`, `User-Agent: yty-universal-go-pilot/1.0`, стабильный `x-opencode-session`, boundary SHA `917730951ee6317440583218e014474c6d238b4700870f373e7b6060a730b619`.
+- Живой вызов: HTTP 200, `usage.cost=0`, `billing_source=go`, 72 токена, повтор `GO_EGRESS_CAP_EXCEEDED` до сети. Записей в проекты нет, patch не применялся.
+- Free-роут для внешних клиентов не работоспособен (HTTP 400/403; free-модели доступны только внутри OpenCode) — сохранён только как локальный fail-closed контракт.
+- Ключ владельца не отзывался (явное указание) и не выводился в отчёты/логи.
+
+## 4. Пакет для независимого аудита
+
+- `AUDIT_PACKET.json` — `task --portable-text`, `PREPARED_NOT_SENT`, `execution_authorized=false`, 6 документов.
+  SHA-256: `cbb324707f203e453f76b4abaf92d9c1a26b55fb3b74028e0e62228236ae65d7`
+- `AUDIT_PACKET_VERIFICATION.json` — `AUDIT_PACKET_VERIFIED`, `errors=[]`.
+- Пакет не уполномочивает исполнение и не содержит секретов.
+
+## 5. Чеклист независимой проверки (read-only)
+
+1. Скачать ZIP из доверенного источника и сверить SHA-256 `2f87bc…9039`.
+2. Проверить CRC всех записей, количество записей (113) и отсутствие symlink/encrypted/ambiguous путей.
+3. Пересчитать `sha256` каждого файла и сверить с `source/EVIDENCE_MANIFEST.json` (112 записей).
+4. Запустить `check_catalog.py` из распакованной копии; подтвердить 93/61/10/66/92 и exit 0.
+5. Сверить `source/prompts/CHECKSUMS.md` с независимо полученным pin; запустить `task --verify-packet` с исходным запросом и `NO_SEND_VERIFIED`.
+6. Повторить Windows-регрессию (136/136) и Linux Docker (135/136, 3/3 symlink).
+7. В Orchestrator сверить manifest (113 записей) и `UNIVERSAL_PACKAGE_VERIFIED`.
+8. Проверить `opencode_go_egress.py`: константы, одноразовость запроса, отказ повтора, отказ заглушки, `$0`, отсутствие ключа в отчёте; запустить `--check-policy` и `--probe-local`.
+9. Проверить `AUDIT_PACKET.json` по `AUDIT_PACKET_VERIFICATION.json` (6 документов, `execution_authorized=false`, каждая `content_sha256` совпадает).
+10. Убедиться, что в артефактах нет секретов, токенов, ключей и приватных данных.
+
+## 6. Осталось до публичного выпуска
+
+- Независимый внешний аудитор должен подтвердить пункты 1–10 (сейчас `EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED`).
+- Cursor discovery: нужен интерактивный вход владельца в тестовый профиль; затем проверка 14 Skills и откат.
+- Upgrade `v4.1 → v4.2.1`: нужен доверенный полный `YTY_AUTO_INSTALLER_v4.1_UNIVERSAL.zip`; по локальным путям отсутствует.
+- `claude` / `gemini` / Copilot CLI отсутствуют в `PATH` — проверять только после установки владельцем.
+- Инициализация Git и публикация в GitHub — **только после отдельного явного разрешения владельца**.

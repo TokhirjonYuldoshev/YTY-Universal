@@ -1,0 +1,21 @@
+{
+  "created": {
+    ".agent/skills/yty-audit/SKILL.md": "2741173569b4f584a6c28da84e4343948ed43130f0ba29af123e27a4e1063c81",
+    ".agent/skills/yty-autopilot/SKILL.md": "8c138964db116893b032aa537dd9acf821de38e5f4aca45421c05574b5660c54",
+    ".agent/skills/yty-fix/SKILL.md": "1dcb6f95c260aea150ed808029aa41ca3e357e39f9e8dda6ecbf53b1f3e2be38",
+    ".agent/skills/yty-improve/SKILL.md": "8fcf3a68e96533d9444bd0c85a4e1e6202c44de7f2e69623020183b1800e59ab",
+    ".agent/skills/yty-innovation/SKILL.md": "5b0d965a6ec47b1d932ff602b7870555874a51f3084a7bccfa11cef82300b0f9",
+    ".agent/skills/yty-multi-agent/SKILL.md": "657d0da1af3adbaa8c53540f8d7cd389a37465d15be15f667c62d243534c36f5",
+    ".agent/skills/yty-release/SKILL.md": "79037a7661d4381b7f5e7bdfcef56c4894c7a7ce123590759114b8c9a5fe6414",
+    ".agent/skills/yty-resume/SKILL.md": "266bb718f07cb2a3dbbf36dd142a15fd9da6c6139c7d2e02d59f01742aeb2757",
+    ".agent/skills/yty-security/SKILL.md": "c0bf17fc0290e6eed0ea9b322ac7ca3ab443cd72f9bfcecfb53ea919c49b6f11",
+    ".agent/skills/yty-status/SKILL.md": "45e6a4dfccc7ccf6949c071af5050c646616eb2d4d0cc86f3ec4e998bc6174a5",
+    ".agent/skills/yty-test/SKILL.md": "f05aa42a2d72276cc4304f4eb0a3c6804bb9ecf7e16e7334869702286e5e3aeb",
+    ".agent/skills/yty-transfer/SKILL.md": "97aefd2957f5b227cb58bf4bc12d991815b183c8134c0a93621c80c4be0993fa",
+    ".agent/skills/yty-universal/SKILL.md": "22b7f5df5168e9c911204841e3c79ae96ca4f0645f3b5e013227e1ca3da34ceb",
+    ".agent/skills/yty-update/SKILL.md": "32f07ddb20ed98cdf3abaf64c137ecbd15cf0b246542d51431f6e82c98020bfa"
+  },
+  "platform": "antigravity",
+  "schema": 1,
+  "status": "VERIFIED"
+}

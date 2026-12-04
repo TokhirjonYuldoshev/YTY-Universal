@@ -1,0 +1,80 @@
+# YTY UNIVERSAL ↔ QA & AQA ENGINE — контракт интеграции
+
+Дата: 2026-12-05 · Статус: `LOCAL_INTEGRATION_VERIFIED / CONSUMER_CONTRACTS_PREPARED`
+
+## 1. Границы ответственности (утверждено владельцем)
+
+- **YTY UNIVERSAL** — знания, SKILL, промпты, стандарты, разрешения, маршрутизация, capability probe и механизмы подключения. Не является вторым QA engine, QA Hub, Cloud Orchestrator или глобальным диспетчером.
+- **YTY QA & AQA ENGINE** — самостоятельный программный runtime тестирования; работает локально и не копирует методологию Universal.
+- **YTY AI QA Hub** — мониторинг, сбор результатов и управление качеством; получает только read-only JSON-отчёты.
+- **YTY Cloud Orchestrator** — координация задач, leases, бюджетов, одобрений и приём доказательств.
+- `CHAT - PROMPT` — часть YTY UNIVERSAL, не отдельный проект.
+
+## 2. Версии и закрепление
+
+- Канонический SKILL: `/Скиллы/CHAT - PROMPT/YTY-QA-AQA-ENGINE/`, `skill_version = 1.1.0`.
+- Локальный неизменяемый снимок: `YTY-QA-AQA-ENGINE/reference/universal-skill-v1.1.0/` — 24 документа, `SHA256SUMS.txt` SHA-256 `707a5c4b325347b420e8e5a8c8593d215fcb51e218099313dbf91287430b5e46`; проверено 24/24, расхождений 0.
+- `runtime_version` определяется отдельно вызовом `yty-qa --version`; версия SKILL и версия runtime **никогда не смешиваются**.
+- Universal хранит только pin и адрес снимка; копию канонической Library не создаёт.
+
+## 3. Маршрутизация
+
+- 29 QA-алиасов из `QA_QUICK_COMMANDS.md` v1.1.0, включая **7 новых Evidence-First**: `QA EVIDENCE`, `QA STRICT`, `QA REPRODUCE`, `QA FALSE POSITIVE`, `QA VERIFY REPORT`, `QA CODE REVIEW`, `QA CONFIRMED ONLY`.
+- Все 22 базовых алиаса сохранены; 66 базовых команд, 60 промптов, 10 модулей и три исходных промпта не изменены.
+- Обязательные gates при любом QA-режиме: `QA_EVIDENCE_ENGINE.md`, `QA_FALSE_POSITIVE_GATE.md`, `QA_REQUIREMENTS_ORACLE.md`, `QA_BUG_REPRODUCTION.md`, `QA_SEVERITY_ENGINE.md`, `QA_REPORT_VALIDATOR.md` + master-правила.
+- Неизвестный алиас отклоняется (`QA_ALIAS_UNKNOWN`), режим не даёт дополнительных полномочий.
+
+## 4. Контракт задачи (Universal → QA ENGINE / исполнитель)
+
+Поле | Тип | Назначение
+---|---|---
+`schema_version` | int | сейчас `1`
+`task_id`, `project_id`, `target` | str | идентификация задачи и цели
+`scope` | str | по умолчанию `read-only`
+`permission_receipt_ref` | str/null | ссылка на доверенную квитанцию, не произвольный JSON
+`mode` | str | выбранный QA-алиас
+`required_gates` | list[str] | шесть Evidence-First модулей
+`skill_version` | str | `1.1.0`, pin канонического SKILL
+`runtime_version` | str/null | версия реального runtime, отдельно
+`runtime_status` | str | `AVAILABLE` / `UNAVAILABLE`
+`artifacts` | list[str] | файлы методологии с SHA в `skill_sha256`
+`limits` | object | `network=NONE`, `project_writes=false`, `max_attempts=1`, `retries=0`, `extra_spend_usd=0`
+`oracle_sources` | list | доверенные источники oracle
+`execution_authorized` | bool | всегда `false`
+`delivery` | str | `PREPARED_NOT_SENT`
+
+`python -B source/qa_integration.py --prepare-task <request.json>` формирует такой пакет только после верификации снимка SKILL.
+
+## 5. Контракт результата и безопасный fallback
+
+- `verify_result()` fail-closed: схема, известный `verdict`, nonempty `artifacts` с SHA-256, обязательный `limitations`.
+- Если runtime недоступен, `verdict=PASS` **никогда** не принимается → `FALSE_PASS_BLOCKED`.
+- При отсутствии runtimeUniform генерирует `SKILL_ONLY` с ограничениями `RUNTIME_UNAVAILABLE`, `NO_RUNTIME_EVIDENCE`, `NO_FALSE_PASS`, `AI_GUIDANCE_ONLY` — это рекомендации AI, не доказательство прогона.
+- Нет сети, нет dispatch, нет записи в целевой проект, ключи и секреты не выводятся.
+
+## 6. Передача потребителям
+
+- **QA ENGINE**: получает `prepare_task` пакет и локальный снимок SKILL по ссылке; запускает свой fixture/task через собственный CLI; отчёт возвращает с артефактами и SHA.
+- **QA Hub**: получает только read-only JSON-отчёт с verdict, счётчиками и ограничениями; Universal не дублирует мониторинг.
+- **Cloud Orchestrator**: получает квитанцию/результат через existing intake; Universal не создаёт вторую очередь и не выдаёт допуски.
+
+## 7. Фактическая проверка совместимости
+
+| Проверка | Результат |
+|---|---|
+| `check_catalog.py` | 93 файла, 61 промпт, 10 модулей, 66 команд, 92 SHA-256 — без изменений |
+| Windows `run_checks.py --junit ../windows-qa-bridge-junit.xml` | **145/145 PASS, exit 0** |
+| Linux Docker `python:3.12-slim --network none`, из ZIP | **145 тестов, 4 skip (нет снимка SKILL в контейнере), exit 0** |
+| Снимок SKILL v1.1.0 | 24/24 файла, SHA-256 совпали |
+| QA-алиасы | 29 = 22 базовых + 7 Evidence-First |
+| Auto Installer / adapterы / режимы | регрессия PASS, обратная совместимость сохранена |
+| Живой QA-прогон | **NOT_RUN** (разрешено только adapter discovery, реальный target не проверялся) |
+
+Архив: `YTY_UNIVERSAL_v4.2.1_QA_BRIDGE_PREVIEW.zip`, 571107 байт, SHA-256 `501e4e27c9bce0a234c51d0ba13950470eaeee2d06e61a60775d33ff6af35e91`.
+
+## 8. Открытые условия
+
+- Pin нового ZIP в `YTY-Cloud-Orchestrator` **не обновлялся**: изменение другого проекта требует отдельного разрешения владельца.
+- В соседнем `YTY-QA-AQA-ENGINE` фактический runtime-тест дал **21 passed / 3 failed** (`tests/test_runtime.py`); Universal не исправлял и не перезаписывал этот проект.
+- Отчёт ChatGPT о v4.2.2 (117/117 Linux) принят как внешнее доказательство другого кандидата; исходников 24 QA-файлов локально нет.
+- Реальные QA-сессии, Windows target, API/браузерные smoke-тесты и consumer-приёмка Orchestrator — NOT_RUN.

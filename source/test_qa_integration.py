@@ -1,0 +1,121 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+import qa_integration as qi  # noqa: E402
+
+SNAPSHOT = Path(
+    r"D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-QA-AQA-ENGINE\reference\universal-skill-v1.1.0"
+)
+
+
+class QAIntegrationTests(unittest.TestCase):
+    def test_canonical_skill_snapshot_is_verified(self):
+        if not SNAPSHOT.is_dir():
+            self.skipTest("canonical QA SKILL snapshot unavailable")
+        result = qi.probe_skill(SNAPSHOT)
+        self.assertEqual(result["status"], "VERIFIED")
+        self.assertEqual(result["documents"], qi.SKILL_DOC_COUNT)
+        self.assertEqual(result["mismatches"], [])
+        self.assertEqual(result["skillVersion"], "1.1.0")
+
+    def test_missing_skill_is_no_access(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = qi.probe_skill(Path(folder))
+        self.assertEqual(result["status"], "NO_ACCESS")
+        self.assertEqual(result["documents"], 0)
+
+    def test_alias_routing_and_evidence_first_set(self):
+        self.assertEqual(len(qi.ALL_ALIASES), 29)
+        self.assertEqual(len(qi.EVIDENCE_FIRST_ALIASES), 7)
+        route = qi.resolve_alias("qa false positive")
+        self.assertEqual(route["alias"], "QA FALSE POSITIVE")
+        self.assertEqual(route["profile"], "QA_FALSE_POSITIVE_GATE.md")
+        self.assertTrue(route["evidenceFirst"])
+        self.assertFalse(route["executionAuthorized"])
+        with self.assertRaises(qi.QAIntegrationError):
+            qi.resolve_alias("QA UNKNOWN")
+
+    def test_prepare_task_separates_skill_and_runtime_versions(self):
+        if not SNAPSHOT.is_dir():
+            self.skipTest("canonical QA SKILL snapshot unavailable")
+        request = {
+            "task_id": "QA-TEST-001",
+            "project_id": "Demo",
+            "command": "QA EVIDENCE",
+            "target": "local fixture",
+            "permission_receipt_ref": "fixture-receipt",
+        }
+        packet = qi.prepare_task(
+            request, skill_dir=SNAPSHOT, binary="yty-qa-not-installed-test"
+        )
+        self.assertEqual(packet["schema_version"], 1)
+        self.assertEqual(packet["skill_version"], "1.1.0")
+        self.assertEqual(packet["runtime_status"], "UNAVAILABLE")
+        self.assertFalse(packet["execution_authorized"])
+        self.assertEqual(packet["delivery"], "PREPARED_NOT_SENT")
+        self.assertEqual(packet["limits"]["retries"], 0)
+        self.assertEqual(len(packet["required_gates"]), 6)
+
+    def test_runtime_unavailable_can_never_produce_pass(self):
+        result = {
+            "schema_version": 1,
+            "verdict": "PASS",
+            "artifacts": [{"path": "report.json", "sha256": "a" * 64}],
+            "limitations": [],
+        }
+        checked = qi.verify_result(result, runtime_status="UNAVAILABLE")
+        self.assertEqual(checked["status"], "FALSE_PASS_BLOCKED")
+        self.assertFalse(checked["pass"])
+
+    def test_valid_fail_result_is_accepted_without_pass(self):
+        result = {
+            "schema_version": 1,
+            "verdict": "FAIL",
+            "artifacts": [{"path": "report.json", "sha256": "b" * 64}],
+            "limitations": ["local fixture"],
+        }
+        checked = qi.verify_result(result)
+        self.assertEqual(checked["status"], "VERIFIED")
+        self.assertFalse(checked["pass"])
+
+    def test_fallback_is_skill_only_and_never_pass(self):
+        if not SNAPSHOT.is_dir():
+            self.skipTest("canonical QA SKILL snapshot unavailable")
+        fallback = qi.fallback({"command": "QA FULL"}, skill_dir=SNAPSHOT)
+        self.assertEqual(fallback["status"], "SKILL_ONLY")
+        self.assertFalse(fallback["pass"])
+        self.assertIn("NO_FALSE_PASS", fallback["limitations"])
+        self.assertFalse(fallback["executionAuthorized"])
+
+    def test_cli_probe_reports_versions_separately(self):
+        out = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                str(BASE / "qa_integration.py"),
+                "--probe",
+                "--skill-dir",
+                str(SNAPSHOT),
+                "--binary",
+                "yty-qa-not-installed-test",
+            ],
+            text=True,
+            encoding="utf-8",
+        )
+        data = json.loads(out)
+        self.assertEqual(data["status"], "PROBED")
+        self.assertEqual(data["aliases"], 29)
+        self.assertEqual(data["skill"]["skillVersion"], "1.1.0")
+        self.assertNotEqual(
+            data["skill"]["skillVersion"], str(data["runtime"]["runtimeVersion"])
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

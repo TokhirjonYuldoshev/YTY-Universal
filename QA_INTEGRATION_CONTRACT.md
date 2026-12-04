@@ -78,7 +78,7 @@
 | Auto Installer / adapterы / режимы | регрессия PASS, обратная совместимость сохранена |
 | Живой QA-прогон | **NOT_RUN** (разрешено только adapter discovery, реальный target не проверялся) |
 
-Архив: `YTY_UNIVERSAL_v4.2.1_QA_CLI_PREVIEW.zip`, 573225 байт, SHA-256 `0e9fd5aef8a890393a0ed1dcb27e90260b1f3078eb57535cd3bfa3b907fbc6ab`. Bridge доступен через `adapter_engine.py qa`.
+Архив: `YTY_UNIVERSAL_v4.2.1_QA_E2E_PREVIEW.zip`, 574784 байт, SHA-256 `4616ec586ce2f872ed409f9e1b662e38188804f45f4cf8071e2268356c21dd55`. Bridge доступен через `adapter_engine.py qa`.
 
 ## 8. Открытые условия
 

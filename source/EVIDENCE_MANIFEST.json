@@ -112,5 +112,6 @@
   "test_catalog.py": "05e0df4f8e6229547249ac26a1a040cfb251b7da94ffd7c0ccaedf093157e180",
   "test_install.py": "ba332d6015e4adb8ab6bd7347accd133e851c63c69a01222a6375db1a0f34465",
   "test_qa_integration.py": "e3193c8c2d351661316fa0354290e44a223a600df69add5cf9ff488c00c0374f",
+  "test_qa_integration_e2e.py": "02d00e070f841b9f9d848022da557b9f30122e5e5640ca4527e4b83151ec81a9",
   "test_reliability.py": "6109c5029f6fed12ddc4f02a1ed117c7b650eb5bd491d4d19958ffb0e5bd86df"
 }

@@ -25,10 +25,12 @@ The order is OpenCode Go, OpenCode (internal channel only; external egress is un
 
 YTY UNIVERSAL supplies rules and a connection contract; it does not contain a second QA engine or a copy of the canonical Library. The canonical QA SKILL v1.1.0 lives at `/Скиллы/CHAT - PROMPT/YTY-QA-AQA-ENGINE/` and has 24 documents. The bridge pins the SHA-256 of `SHA256SUMS.txt` (`707a5c4b325347b420e8e5a8c8593d215fcb51e218099313dbf91287430b5e46`) and verifies every document before use.
 
-    python -B qa_integration.py --probe
-    python -B qa_integration.py --alias "QA FALSE POSITIVE"
-    python -B qa_integration.py --prepare-task request.json
-    python -B qa_integration.py --verify-result result.json
+    python -B prompts/adapter_engine.py qa --probe
+    python -B prompts/adapter_engine.py qa --alias "QA FALSE POSITIVE"
+    python -B prompts/adapter_engine.py qa --prepare-task request.json
+    python -B prompts/adapter_engine.py qa --verify-result result.json
+
+The same operations remain available through `python -B qa_integration.py` for direct bridge use.
 
 It routes 29 QA aliases (22 base plus 7 Evidence-First: QA EVIDENCE, QA STRICT, QA REPRODUCE, QA FALSE POSITIVE, QA VERIFY REPORT, QA CODE REVIEW, QA CONFIRMED ONLY) and always includes six Evidence-First gates. `skill_version` (1.1.0) and `runtime_version` (from `yty-qa --version`) are reported separately. Prepared tasks are `PREPARED_NOT_SENT` with `execution_authorized=false`, no network and no project writes. A missing or unverified runtime can never produce PASS: results are rejected as `FALSE_PASS_BLOCKED`, and the explicit fallback is `SKILL_ONLY` with `NO_FALSE_PASS`. See `QA_INTEGRATION_CONTRACT.md` for the consumer contracts.
 

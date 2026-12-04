@@ -2,6 +2,7 @@
 
 ## Working tree after RC_NEXT
 
+- Exposed the QA bridge as a first-class `adapter_engine.py qa` subcommand (`--probe`, `--alias`, `--prepare-task`, `--verify-result`) with fail-closed defaults.
 - Added a read-only bridge to the standalone YTY QA & AQA ENGINE: pinned canonical SKILL v1.1.0 manifest (24 documents), 22 base plus 7 Evidence-First QA aliases, separated skill/runtime versions, a version-1 task contract and fail-closed result verification with `FALSE_PASS_BLOCKED` and `SKILL_ONLY` fallback. No QA methodology was copied and no second engine was created.
 - Aligned the executor chain with YTY-Cloud-Orchestrator: OpenCode Go is first, OpenCode Free is internal-only with `externalEgressUnavailable`, and Groq is an inline candidate after Gemini Chat.
 - Support case-only directory migration for owned native template paths with exact multi-component spelling verification, unowned-file preflight blocking, empty directory pruning, and interruption recovery.

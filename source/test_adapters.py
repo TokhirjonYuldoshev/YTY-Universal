@@ -1045,6 +1045,26 @@ class ContractTests(unittest.TestCase):
         )
         self.assertEqual(packet["status"], "PREPARED_NOT_SENT")
 
+    def test_qa_cli_routes_alias_and_probes_without_dispatch(self):
+        command = [sys.executable, "-B", str(BASE / "prompts/adapter_engine.py"), "qa"]
+        routed = subprocess.check_output(
+            command + ["--alias", "QA FALSE POSITIVE"], text=True, encoding="utf-8"
+        )
+        data = json.loads(routed)
+        self.assertEqual(data["alias"], "QA FALSE POSITIVE")
+        self.assertTrue(data["evidenceFirst"])
+        self.assertFalse(data["executionAuthorized"])
+        probed = json.loads(
+            subprocess.check_output(
+                command + ["--probe", "--binary", "yty-qa-not-installed-test"],
+                text=True,
+                encoding="utf-8",
+            )
+        )
+        self.assertEqual(probed["status"], "QA_PROBED")
+        self.assertEqual(probed["aliases"], 29)
+        self.assertEqual(probed["evidenceFirstAliases"], 7)
+
     def test_all_shortcuts(self):
         for alias, mode in a.SHORTCUTS.items():
             self.assertEqual(self.envelope(mode="/yty-" + alias)["mode"], mode)

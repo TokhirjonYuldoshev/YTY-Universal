@@ -1440,12 +1440,44 @@ def main(argv=None):
         "--task",
         help="Task text for a task-aware, read-only fallback plan",
     )
+    q = sub.add_parser("qa", help="Read-only bridge to the standalone QA & AQA Engine")
+    qa_mode = q.add_mutually_exclusive_group(required=True)
+    qa_mode.add_argument("--probe", action="store_true")
+    qa_mode.add_argument("--alias")
+    qa_mode.add_argument("--prepare-task", type=Path)
+    qa_mode.add_argument("--verify-result", type=Path)
+    q.add_argument("--skill-dir", type=Path)
+    q.add_argument("--binary", default="yty-qa")
     a = parser.parse_args(argv)
     try:
         if a.command == "executors":
             result = executor_order(
                 a.ready, go_included=a.go_included, task_text=a.task
             )
+        elif a.command == "qa":
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            import qa_integration
+
+            if a.probe:
+                result = {
+                    "status": "QA_PROBED",
+                    "skill": qa_integration.probe_skill(a.skill_dir),
+                    "runtime": qa_integration.probe_runtime(a.binary),
+                    "aliases": len(qa_integration.ALL_ALIASES),
+                    "evidenceFirstAliases": len(qa_integration.EVIDENCE_FIRST_ALIASES),
+                }
+            elif a.alias is not None:
+                result = qa_integration.resolve_alias(a.alias)
+            elif a.prepare_task is not None:
+                result = qa_integration.prepare_task(
+                    unique_json(read(absolute(a.prepare_task))),
+                    skill_dir=a.skill_dir,
+                    binary=a.binary,
+                )
+            else:
+                result = qa_integration.verify_result(
+                    unique_json(read(absolute(a.verify_result)))
+                )
         elif a.command == "task":
             request = unique_json(read(absolute(a.request)))
             if a.resume_from is not None:

@@ -144,7 +144,7 @@ ONE STANDARD — ANY AI — ANY PROJECT — ANY PLATFORM. Перед выбор�
 
 YTY Universal — самостоятельный стандарт для любых AI; Cloud Orchestrator — отдельная runtime-система. Канонический Library выпуск остаётся v4.1 до приёмки. Не изменять текущие задания другого проекта. `NATIVE_AI_ADAPTERS.md` и `adapter_engine.py` добавляют необязательные нативные project-local адаптеры OpenCode/Claude Code/Codex; `ORCHESTRATOR_CONTRACT.md` — read-only карточку задачи для будущей интеграции. Остальным AI доступны существующие общие контракты. Реальные сессии и Windows NOT_RUN.
 
-QA & AQA ENGINE v1.1.0 — самостоятельный программный движок; YTY Universal хранит только закреплённый SHA канонического SKILL (24 документа), 22 базовых и 7 Evidence-First QA-алиасов и контракт передачи. Версия SKILL и версия runtime разделены. При недоступном runtime PASS запрещён (`FALSE_PASS_BLOCKED`), fallback — `SKILL_ONLY` без ложного PASS. Мост read-only, не дублирует QA-методологию и не создаёт второй диспетчер.
+QA & AQA ENGINE v1.1.0 — самостоятельный программный движок; YTY Universal хранит только закреплённый SHA канонического SKILL (24 документа), 22 базовых и 7 Evidence-First QA-алиасов и контракт передачи. Команда `adapter_engine.py qa` (`--probe`, `--alias`, `--prepare-task`, `--verify-result`) работает read-only и не даёт допусков. Версия SKILL и версия runtime разделены. При недоступном runtime PASS запрещён (`FALSE_PASS_BLOCKED`), fallback — `SKILL_ONLY` без ложного PASS. Мост read-only, не дублирует QA-методологию и не создаёт второй диспетчер.
 
 
 ## Надёжность v4.2.1 — HARDENED CANDIDATE

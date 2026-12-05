@@ -10,6 +10,8 @@
 
 ## Актуальный checkpoint 2026-12-05 (Asia/Tashkent) — RC_DOCS_FIX
 
+**EXTERNAL_INTEGRATIONS_CLOSED / OWNER_APPROVED.** По общему разрешению владельца обновлены оба смежных проекта: Orchestrator закреплён на QA_REVIEW_FIX ZIP (pin + 116-записный манифест, `UNIVERSAL_PACKAGE_VERIFIED`, 640/640 PASS, S2-041 опубликован); YTY-QA-AQA-ENGINE получил автовыбор браузера в тестах и 79/79 PASS (коммит `badc853`). Universal и его ZIP не менялись.
+
 **QA_REVIEW_FIX_PREVIEW / FALSE_PASS_PATH_CLOSED.** По finding независимого ревью исправлены HIGH-дефекты: результат связывается с подготовленным пакетом, runtime-статус берётся только из пакета, CLI требует `--prepared` и возвращает 2 при отказе, Go первый в fallback, capability word-boundary, внутренний канал не рекомендуется без `internal_allowed`, scope принудительно read-only. QA 16/16 + e2e 2/2, Windows 154/154, Linux Docker 154 теста с 6 skip, каталог 93/61/10/66/92. ZIP `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`, 577542 байт, SHA-256 `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`.
 
 **QA_E2E_PREVIEW / CONTRACT_E2E_VERIFIED.** Добавлен offline e2e-тест сквозного контракта QA-моста (prepare → local stub runtime → verify), 2/2 PASS; Windows 150/150, Linux Docker 150 тестов с 5 skip, каталог 93/61/10/66/92. ZIP `YTY_UNIVERSAL_v4.2.1_QA_E2E_PREVIEW.zip`, 574784 байт, SHA-256 `4616ec586ce2f872ed409f9e1b662e38188804f45f4cf8071e2268356c21dd55`. Реальный внешний QA-прогон NOT_RUN.

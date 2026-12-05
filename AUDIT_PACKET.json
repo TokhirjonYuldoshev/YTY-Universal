@@ -10,7 +10,7 @@
     "revision": 1,
     "project_id": "YTY-Universal",
     "mode": "PROJECT-AUDIT",
-    "checkpoint_ref": "YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip@6141c37fb4f24b0c532d177c7836f62d3654b49dd41270f6a4353ba3b97477f6",
+    "checkpoint_ref": "YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip@a78437921e66e7b3e89b3faf9e8d5ca9ad3554ad29b8cd4fa49b17b55318b664",
     "scope_ref": "read-only-evidence-verification",
     "budget_ref": "zero",
     "task": "Independently verify evidence consistency of the YTY Universal RC_DOCS_FIX_PREVIEW checkpoint. Do not execute, send, write to projects or publish.",

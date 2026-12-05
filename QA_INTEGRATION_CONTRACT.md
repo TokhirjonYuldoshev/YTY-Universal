@@ -71,14 +71,14 @@
 | Проверка | Результат |
 |---|---|
 | `check_catalog.py` | 93 файла, 61 промпт, 10 модулей, 66 команд, 92 SHA-256 — без изменений |
-| Windows `run_checks.py --junit ../windows-qa-review-fix-v2-junit.xml` | **154/154 PASS, exit 0** |
-| Linux Docker `python:3.12-slim --network none`, из ZIP | **154 теста, 6 skip (нет снимка SKILL в контейнере), exit 0** |
+| Windows `run_checks.py --junit ../windows-qa-gap-fix-junit.xml` | **156/156 PASS, exit 0** |
+| Linux Docker `python:3.12-slim --network none`, из ZIP | **156 тестов, 6 skip (нет снимка SKILL в контейнере), exit 0** |
 | Снимок SKILL v1.1.0 | 24/24 файла, SHA-256 совпали |
 | QA-алиасы | 29 = 22 базовых + 7 Evidence-First |
 | Auto Installer / adapterы / режимы | регрессия PASS, обратная совместимость сохранена |
 | Живой QA-прогон | **NOT_RUN** (разрешено только adapter discovery, реальный target не проверялся) |
 
-Архив: `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`, 576181 байт, SHA-256 `6141c37fb4f24b0c532d177c7836f62d3654b49dd41270f6a4353ba3b97477f6`. Bridge доступен через `adapter_engine.py qa`.
+Архив: `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`, 576312 байт, SHA-256 `a78437921e66e7b3e89b3faf9e8d5ca9ad3554ad29b8cd4fa49b17b55318b664`. Bridge доступен через `adapter_engine.py qa`.
 
 ## 8. Открытые условия
 

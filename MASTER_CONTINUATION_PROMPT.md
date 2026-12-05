@@ -48,8 +48,8 @@
 
 - **Версия / статус:** `v4.2.1 QA_REVIEW_FIX_PREVIEW / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / FALSE_PASS_PATH_CLOSED` (локальный MVP готов, **не канонический выпуск**).
 - **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`
-  - Размер: `576 181` байт
-  - SHA-256: `6141c37fb4f24b0c532d177c7836f62d3654b49dd41270f6a4353ba3b97477f6`
+  - Размер: `576 312` байт
+  - SHA-256: `a78437921e66e7b3e89b3faf9e8d5ca9ad3554ad29b8cd4fa49b17b55318b664`
   - Состав: `113` записей, CRC OK, `112` хешей `EVIDENCE_MANIFEST.json`, чистая распаковка с установкой `VERIFIED` → `NO_CHANGES`. Отличается от архивного `REL07_VERIFIED_PREVIEW.zip` только правкой строки 45 в `source/README.md` и её хешем в `source/EVIDENCE_MANIFEST.json`.
 - **Подтверждённые проверки (повторять только при изменении кода/сборки):**
   - **Windows (Developer Mode `AllowDevelopmentWithoutDevLicense=1`):** `python -B run_checks.py --junit ../windows-rc-readme-fix-junit.xml` → **136/136 PASS, 0 ошибок, 0 пропусков, `exit 0`** (JUnit SHA-256 `e1cbeab277bd4b4ca91064d612a0f1467a83dbaddbddb202b0de768fc315ade1`). Ранее `windows-rel07-verified-junit.xml` — **136/136 PASS, 0 пропусков, `exit 0`**, `10/10 RTM PASS`.

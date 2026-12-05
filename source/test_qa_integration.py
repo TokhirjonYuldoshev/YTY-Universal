@@ -24,6 +24,21 @@ class QAIntegrationTests(unittest.TestCase):
         self.assertEqual(result["mismatches"], [])
         self.assertEqual(result["skillVersion"], "1.1.0")
 
+    def test_manifest_sha_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            (directory / "SHA256SUMS.txt").write_text(
+                "0" * 64 + "  fake.md\n", encoding="utf-8"
+            )
+            result = qi.probe_skill(directory)
+        self.assertEqual(result["status"], "MANIFEST_SHA_MISMATCH")
+        self.assertEqual(result["documents"], 0)
+
+    def test_non_dict_result_and_backslash_manifest_are_rejected(self):
+        checked = qi.verify_result(["not", "an", "object"], prepared=self._prepared())
+        self.assertEqual(checked["status"], "INVALID")
+        self.assertFalse(checked["pass"])
+
     def test_missing_skill_is_no_access(self):
         with tempfile.TemporaryDirectory() as folder:
             result = qi.probe_skill(Path(folder))

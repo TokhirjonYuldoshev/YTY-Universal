@@ -24,7 +24,9 @@
 | QA bridge end-to-end (`prepare → run → verify`) | **2/2 PASS** |
 | Orchestrator `Run-Fast-Checks.cmd` | **640/640 PASS**, 4 группы, exit 0 |
 | Orchestrator `universal_resolver` pin | `UNIVERSAL_PACKAGE_VERIFIED`, 116 записей |
-| QA ENGINE `.venv pytest -q` | **79/79 PASS**, exit 0 |
+| QA ENGINE `.venv pytest -q` | **104 passed** (90 прежних + 14 live-target), ruff 0, exit 0 |
+| QA ENGINE `run-target` живой прогон | **GO, 2/2 PASS** (`https://example.com`, run `b403aebdef0245bd94fc15e1fa16216b`) |
+| QA ENGINE `validate-target` отчёта | `VALID b403aebdef0245bd94fc15e1fa16216b GO`, exit 0 |
 | OpenCode Go `--probe-local` | `PINNED_GO_LOCAL_PROBE_VERIFIED`, офлайн, `$0` |
 | `sync_report_skill.py --auto` / `--check` | exit 0, размеры и SHA-256 совпали |
 
@@ -66,6 +68,7 @@
 ## 7. Открытые пункты
 
 - Независимый внешний аудитор ещё не подтверждал пункты 1–10: текущий статус доказательств — `EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED`.
+- Живой QA-прогон утверждённого внешнего target выполнен самим QA ENGINE против `https://example.com` (GO, 2/2 PASS). Приёмка реального продукта владельца и consumer-проверка отчёта в Orchestrator/QA Hub — NOT_RUN, нужен отдельный дизайн и разрешение.
 - Cursor discovery требует интерактивного входа владельца.
 - Upgrade `v4.1 → v4.2.1` требует доверенного полного архива `YTY_AUTO_INSTALLER_v4.1_UNIVERSAL.zip`.
 - `claude` / `gemini` / Copilot CLI отсутствуют в `PATH`; проверка возможна после установки владельцем.

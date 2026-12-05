@@ -39,6 +39,43 @@ class QAIntegrationTests(unittest.TestCase):
         self.assertEqual(checked["status"], "INVALID")
         self.assertFalse(checked["pass"])
 
+    def test_canonical_alias_intents_are_transmitted(self):
+        if not SNAPSHOT.is_dir():
+            self.skipTest("canonical QA SKILL snapshot unavailable")
+        self.assertEqual(len(qi.QA_ALIAS_INTENTS), 29)
+        route = qi.resolve_alias("QA FALSE POSITIVE")
+        self.assertEqual(route["intent"], "перепроверка спорных выводов")
+        strict = qi.resolve_alias("QA STRICT")
+        self.assertIn("evidence", strict["intent"])
+        fallback = qi.fallback({"command": "QA WEB"}, skill_dir=SNAPSHOT)
+        self.assertEqual(fallback["intent"], "проверка web-приложения")
+
+    def test_unverified_skill_blocks_prepare_and_runtime_argument_must_match(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(qi.QAIntegrationError) as error:
+                qi.prepare_task(
+                    {
+                        "task_id": "QA-X",
+                        "project_id": "Demo",
+                        "command": "QA WEB",
+                        "target": "fixture",
+                    },
+                    skill_dir=Path(folder),
+                    binary="yty-qa-not-installed-test",
+                )
+            self.assertEqual(str(error.exception), "QA_SKILL_NOT_VERIFIED")
+        result = {
+            "schema_version": 1,
+            "task_id": "QA-TEST",
+            "verdict": "FAIL",
+            "artifacts": [{"path": "r.json", "sha256": "a" * 64}],
+            "limitations": [],
+        }
+        checked = qi.verify_result(
+            result, prepared=self._prepared(), runtime_status="UNAVAILABLE"
+        )
+        self.assertEqual(checked["reason"], "RUNTIME_STATUS_MISMATCH")
+
     def test_missing_skill_is_no_access(self):
         with tempfile.TemporaryDirectory() as folder:
             result = qi.probe_skill(Path(folder))

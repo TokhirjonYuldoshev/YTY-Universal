@@ -72,6 +72,37 @@ EVIDENCE_FIRST_ALIASES = {
     "QA CONFIRMED ONLY": "QA_SEVERITY_ENGINE.md",
 }
 ALL_ALIASES = {**QA_ALIASES, **EVIDENCE_FIRST_ALIASES}
+QA_ALIAS_INTENTS = {
+    "QA FULL": "риск-ориентированная комплексная проверка",
+    "QA FULL AUTOPILOT": "риск-ориентированная комплексная проверка",
+    "QA AUTOPILOT": "риск-ориентированная комплексная проверка",
+    "QA WEB": "проверка web-приложения",
+    "QA MOBILE": "проверка мобильного приложения",
+    "QA DESKTOP": "проверка desktop-приложения",
+    "QA API": "проверка API",
+    "QA DATABASE": "проверка базы данных",
+    "QA SECURITY": "проверка безопасности, только явный scope",
+    "QA PERFORMANCE": "проверка производительности с ограничениями",
+    "QA UI UX": "проверка UI/UX и доступности",
+    "QA AI": "проверка AI-агентов",
+    "QA SMOKE": "критические минимальные сценарии",
+    "QA SANITY": "целевая проверка изменений",
+    "QA REGRESSION": "затронутые и обязательные сценарии",
+    "AQA BUILD": "построение автоматизации",
+    "QA CI": "проверка CI",
+    "QA FIX": "воспроизвести, исправить при разрешении, retest, regression",
+    "QA RELEASE": "оценка готовности, не публикация",
+    "QA CONTINUE": "восстановить checkpoint конкретного проекта",
+    "QA REPORT": "сводка доказанных результатов",
+    "QA AUDIT": "проверка без изменения production-кода",
+    "QA EVIDENCE": "проверка доказательств",
+    "QA STRICT": "QA FULL с обязательными evidence/false-positive gates, read-only",
+    "QA REPRODUCE": "минимальный разрешённый тест воспроизведения",
+    "QA FALSE POSITIVE": "перепроверка спорных выводов",
+    "QA VERIFY REPORT": "валидация отчёта",
+    "QA CODE REVIEW": "статический аудит с точным SHA, oracle и evidence gates",
+    "QA CONFIRMED ONLY": "только RUNTIME_CONFIRMED и STATIC_CONFIRMED раздельно",
+}
 KNOWN_VERDICTS = frozenset(
     {"PASS", "FAIL", "BLOCKED", "NO_ACCESS", "PARTIAL", "UNKNOWN"}
 )
@@ -199,6 +230,7 @@ def resolve_alias(command: str):
         raise QAIntegrationError("QA_ALIAS_UNKNOWN")
     return {
         "alias": key,
+        "intent": QA_ALIAS_INTENTS.get(key, "QA проверка в разрешённом scope"),
         "profile": ALL_ALIASES[key],
         "evidenceFirst": key in EVIDENCE_FIRST_ALIASES,
         "requiredGates": list(REQUIRED_GATES),
@@ -238,6 +270,7 @@ def prepare_task(
         "scope": "read-only",
         "permission_receipt_ref": request.get("permission_receipt_ref"),
         "mode": route["alias"],
+        "intent": route["intent"],
         "required_gates": list(REQUIRED_GATES),
         "skill_version": SKILL_VERSION,
         "runtime_version": runtime["runtimeVersion"],
@@ -343,6 +376,7 @@ def fallback(request: dict, *, skill_dir: Path | None = None):
         "skillVersion": SKILL_VERSION,
         "runtimeVersion": None,
         "profile": route["profile"],
+        "intent": route["intent"],
         "requiredGates": list(REQUIRED_GATES),
         "limitations": [
             "RUNTIME_UNAVAILABLE",

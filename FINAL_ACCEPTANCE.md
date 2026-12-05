@@ -7,8 +7,8 @@
 ## 1. Закреплённый артефакт
 
 - `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`
-- Размер: 576312 байт
-- SHA-256: `a78437921e66e7b3e89b3faf9e8d5ca9ad3554ad29b8cd4fa49b17b55318b664`
+- Размер: 577542 байт
+- SHA-256: `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`
 - Архивный: `YTY_UNIVERSAL_v4.2.1_QA_BRIDGE_PREVIEW.zip` (571107 байт, `501e4e27c9bce0a234c51d0ba13950470eaeee2d06e61a60775d33ff6af35e91`)
 - Архивный: `YTY_UNIVERSAL_v4.2.1_AUTO_FALLBACK_PREVIEW.zip` (565462 байт, `f34153f134c1125a55dd4ac68c85f7f853965c3f9bd6197a30b38306ae65a156`)
 - Архивный: `YTY_UNIVERSAL_v4.2.1_GO_FIRST_PREVIEW.zip` (564602 байт, `223693c77f62fe78968865936c7c4b636761b659113a07589b258d2a79c523b8`)
@@ -45,7 +45,7 @@
 ## 4. Пакет для независимого аудита
 
 - `AUDIT_PACKET.json` — `task --portable-text`, `PREPARED_NOT_SENT`, `execution_authorized=false`, 6 документов.
-  SHA-256: `3981fb637fc77691ab46611142404ca5cf602dc8e21fb0b0eb4db5c2a3a61992`
+  SHA-256: `227260ace0b6d81776c8e1c191ca0bf1a1d7b3635d369c350ab1f88f63aeea96`
 - `AUDIT_PACKET_VERIFICATION.json` — `AUDIT_PACKET_VERIFIED`, `errors=[]`.
 - Пакет не уполномочивает исполнение и не содержит секретов.
 

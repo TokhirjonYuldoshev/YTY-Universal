@@ -46,7 +46,7 @@
 
 ## 4. Текущий этап и последний подтверждённый checkpoint
 
-- **Версия / статус:** `v4.2.1 PUBLIC_RELEASE / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / FALSE_PASS_PATH_CLOSED` (публичный тег `v4.2.1`, GitHub release опубликован).
+- **Версия / статус:** `v4.2.1 PUBLIC_RELEASE / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / FALSE_PASS_PATH_CLOSED / QA_ENGINE_LIVE_TARGET_VERIFIED` (публичный тег `v4.2.1`, GitHub release опубликован).
 - **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`
   - Размер: `577 542` байт
   - SHA-256: `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`
@@ -56,7 +56,7 @@
   - **Офлайн Linux Docker (`python:3.12-slim`, `--network none`, tmpfs):** **158 тестов, 7 skip, `exit 0`**.
   - **QA bridge:** `16/16` unit + `2/2` e2e PASS; fail-closed `FALSE_PASS_BLOCKED`, 29 алиасов с intent.
   - **Cloud Orchestrator:** `universal_resolver` pin `QA_REVIEW_FIX_PACKAGE_NAME` + `state/universal-v4.2.1-qa-review-fix-manifest.json` (116 записей) → `UNIVERSAL_PACKAGE_VERIFIED`; `Run-Fast-Checks.cmd` → **640/640 PASS, `exit 0`**; S2-041 опубликован.
-  - **QA ENGINE:** `.venv pytest -q` → **79/79 PASS, `exit 0`** (автовыбор браузерного канала).
+  - **QA ENGINE:** `.venv pytest -q` → **104 passed, `exit 0`** (90 прежних + 14 тестов live-target контура); ruff 0. Живой прогон `https://example.com` по контракту `yty-qa/approved-target` — **GO, 2/2 PASS**, run `b403aebdef0245bd94fc15e1fa16216b`; локальный коммит `b004cb2`.
   - **Публикация:** полный скан дерева и истории Git на секреты — 0 совпадений; тег `v4.2.1` и release с ZIP созданы.
   - **Client discovery:** Codex `0.172.0` (`14` Skills), OpenCode `2.4.3` (`13` команд + `yty-universal` + `yty-reviewer`), Antigravity (`14` Skills в `.agent/skills` + ручной `yty-status`) — `NATIVE_DISCOVERY_VERIFIED`.
 
@@ -78,6 +78,10 @@
 4. **P2/Release — Публичный выпуск — ВЫПОЛНЕНО (2026-12-06):**
    - По прямому указанию владельца репозиторий переведён в public, создан тег `v4.2.1` и GitHub release с ZIP и `RELEASE_NOTES_v4.2.1.md`; перед публикацией выполнен полный скан дерева и истории Git (0 совпадений).
    - Независимая внешняя верификация доказательств остаётся открытой (`EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED`).
+5. **P2/QA — Утверждённый внешний live target — ВЫПОЛНЕНО (2026-12-06):**
+   - В `YTY-QA-AQA-ENGINE` добавлен контракт `yty-qa/approved-target`: `run-target` + `validate-target`, только GET, allow-list хоста, HTTPS и `external_access: true` для не-loopback, без сохранения тел ответов.
+   - Живой прогон `https://example.com` — **GO, 2/2 PASS**, run `b403aebdef0245bd94fc15e1fa16216b`, конверт SHA-256 `b091bb9fb78d55801d782ffc8e87b462038cba23749a8e2705a4359e005a340e`; QA ENGINE `pytest -q` — **104 passed**, ruff 0, локальный коммит `b004cb2`.
+   - Удалённая сторона не аттестуется; приёмка продукта владельца и consumer-проверка Orchestrator остаются NOT_RUN.
 
 ---
 
@@ -140,9 +144,17 @@ python -B D:\SSD-HDD\QA\YTY_Project\tools\sync_report_skill.py --project YTY-Uni
 ## 9. Конкретная первая задача для нового исполнителя
 
 1. Восстанови контекст (прочитай `AGENTS.md`, `SKILL.md`, `LATEST_REPORT.md` и верхний checkpoint в `YTY_UNIVERSAL_REAL_STATE_AND_CONSOLIDATED_DOCS_20261125.md`).
-2. Проверь готовность ключа для живого 1-запросного пилота OpenCode Free (не выводя сам ключ):
+2. Сверь, что pin Orchestrator по-прежнему указывает на опубликованный ZIP, и что регрессия зелёная:
    ```powershell
-   python -B D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Cloud-Orchestrator\tools\opencode_free_egress.py --check-policy
+   Push-Location D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Cloud-Orchestrator
+   python -B -c "from tools.universal_resolver import *; print('resolver ok')"
+   .\Run-Fast-Checks.cmd
+   Pop-Location
    ```
-   - **Если `authEnvPresent: true`** (и ключ не является заглушкой `<ваш_ключ_OpenCode>`): подготовь и зарегистрируй 1 безопасную пилотную карточку `READY` в изолированной фикстуре (`notes/pilot.txt`), выполни ровно 1 ограниченный запрос к `opencode/big-pickle` через `opencode_free_egress.py`, сверь квитанцию (`$0`, `containerRemoved=true`, повтор `MODEL_RESERVATION_DENIED`), сохрани отчёт и переходи к задаче P1 (правка строки 45 в `source/README.md` + финальный RC ZIP).
-   - **Если `authEnvPresent: false`** (или в переменной осталась заглушка): сразу переходи к независимой задаче **P1** (обновление строки 45 в `source/README.md`, пересборка RC ZIP, проверка Windows `136/136` + Linux Docker `135/136` + Orchestrator pin `598/598`, синхронизация документации), а по живому пилоту кратко сообщи владельцу, что требуется реальное значение `OPENCODE_FREE_API_KEY`.
+   Ожидаемо: `UNIVERSAL_PACKAGE_VERIFIED`, манифест на `QA_REVIEW_FIX_PACKAGE_NAME`, 640/640 PASS.
+3. Проверь отчёт живого QA-прогона и его валидацию (без повторной отправки запросов):
+   ```powershell
+   & D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-QA-AQA-ENGINE\.venv\Scripts\python.exe -B -m yty_qa validate-target runs\b403aebdef0245bd94fc15e1fa16216b\report.json
+   ```
+   Ожидаемо: `VALID b403aebdef0245bd94fc15e1fa16216b GO`.
+4. Дальше — только утверждённые открытые задачи: независимый внешний аудит (`EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED`), consumer-приёмка live-target отчёта в Orchestrator/QA Hub (требует отдельного дизайна и разрешения), P2-условия (Cursor discovery после входа владельца, апгрейд с доверенного `v4.1`, отсутствующие CLI). Публичный ресурс `example.com` повторно не обходить без новой задачи.

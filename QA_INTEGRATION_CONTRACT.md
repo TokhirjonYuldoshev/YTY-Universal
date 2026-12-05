@@ -76,13 +76,15 @@
 | Снимок SKILL v1.1.0 | 24/24 файла, SHA-256 совпали |
 | QA-алиасы | 29 = 22 базовых + 7 Evidence-First |
 | Auto Installer / adapterы / режимы | регрессия PASS, обратная совместимость сохранена |
-| Живой QA-прогон | **NOT_RUN** (разрешено только adapter discovery, реальный target не проверялся) |
+| Живой QA-прогон QA ENGINE | **GO, 2/2 PASS** (`https://example.com`, контракт `yty-qa/approved-target`, run `b403aebdef0245bd94fc15e1fa16216b`) |
+| Живой QA-прогон через мост Universal | **NOT_RUN** (мост по-прежнему готовит пакет и проверяет результат, но сам внешний target не запускает) |
 
 Архив: `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`, 577542 байт, SHA-256 `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`. Bridge доступен через `adapter_engine.py qa`.
 
 ## 8. Открытые условия
 
-- Pin нового ZIP в `YTY-Cloud-Orchestrator` **не обновлялся**: изменение другого проекта требует отдельного разрешения владельца.
-- В соседнем `YTY-QA-AQA-ENGINE` фактический runtime-тест дал **21 passed / 3 failed** (`tests/test_runtime.py`); Universal не исправлял и не перезаписывал этот проект.
+- Pin Orchestrator указывает на `QA_REVIEW_FIX_PACKAGE_NAME` и не менялся после публичного релиза: смена pin требует отдельного разрешения владельца.
+- В соседнем `YTY-QA-AQA-ENGINE` полный `pytest -q` — **104 passed** (90 прежних + 14 тестов нового live-target контура), ruff 0; Universal не копирует и не перезаписывает этот проект.
 - Отчёт ChatGPT о v4.2.2 (117/117 Linux) принят как внешнее доказательство другого кандидата; исходников 24 QA-файлов локально нет.
-- Реальные QA-сессии, Windows target, API/браузерные smoke-тесты и consumer-приёмка Orchestrator — NOT_RUN.
+- Живой прогон выполнен самим QA ENGINE против `https://example.com` (публичный демонстрационный сайт, не продукт владельца). Это подтверждает работоспособность контура, но не аттестует удалённую сторону и не заменяет приёмку реального продукта.
+- Windows target продукта, API/браузерные smoke-тесты продукта и consumer-приёмка Orchestrator — NOT_RUN.

@@ -1,14 +1,20 @@
 # YTY UNIVERSAL — РЕАЛЬНОЕ СОСТОЯНИЕ И ЕДИНЫЙ ДОКУМЕНТНОЙ СВОД
 
 Дата: 2026-11-25 (Europe/Moscow)  
-Статус: `v4.2.1 PUBLIC_RELEASE / TAG v4.2.1 / SCANNED_CLEAN / PREPARED_NOT_SENT (audit packet)`  
+Статус: `v4.2.1 PUBLIC_RELEASE / TAG v4.2.1 / SCANNED_CLEAN / QA_ENGINE_LIVE_TARGET_VERIFIED / PREPARED_NOT_SENT (audit packet)`  
 Цель стандарта: `ONE STANDARD — ANY AI — ANY PROJECT — ANY PLATFORM` (цель переносимости, не доказательство совместимости всех клиентов).
 
 Этот файл — единый рабочий документ. Он объединяет реальное состояние, историю блокера, обновлённую сводную документацию, протокол проверок, контракт интеграции и передачу следующему исполнителю. По текущему заданию **программная реализация не начиналась**; исходники кандидата не извлекались и не изменялись.
 
 ---
 
-## Актуальный checkpoint 2026-12-06 (Asia/Tashkent) — PUBLIC_RELEASE
+## Актуальный checkpoint 2026-12-06 (Asia/Tashkent) — LIVE_TARGET_VERIFIED
+
+**APPROVED_LIVE_TARGET_V1 / QA_ENGINE_104_PASS / LOCAL_ONLY.** В `YTY-QA-AQA-ENGINE` реализован отдельный контракт `yty-qa/approved-target` с командами `run-target <envelope.json> --approval-sha256 <sha256>` и `validate-target <report.json>`. Контур выполняет только GET к одному закреплённому origin, требует allow-list хоста, для не-loopback — HTTPS и `external_access: true`, отклоняет приватные/loopback/link-local адреса, разрешает редиректы только на тот же хост (не более трёх), ограничивает бюджет запросов и не сохраняет тела ответов (только SHA-256, размер, статус, время). XML/JSON-конверт проверяется по переданному SHA-256 постоянным по времени сравнением.
+
+Живой прогон `https://example.com`: критерии `HOME` (200 + `Example Domain`) и `MISSING` (404) — **GO, 2/2 PASS**, `validate-target` — VALID. Run `b403aebdef0245bd94fc15e1fa16216b`, SHA-256 конверта `b091bb9fb78d55801d782ffc8e87b462038cba23749a8e2705a4359e005a340e`. Полный `pytest -q` QA ENGINE — **104 passed** (90 прежних + 14 новых), ruff 0, локальный коммит `b004cb2`, remote отсутствует. Universal и его опубликованный ZIP не менялись; pin Orchestrator не менялся. Удалённая сторона не аттестуется, юридическая значимость не заявляется; приёмка продукта владельца и consumer-проверка Orchestrator остаются NOT_RUN.
+
+## Предыдущий checkpoint 2026-12-06 (Asia/Tashkent) — PUBLIC_RELEASE
 
 **PUBLIC_RELEASE_v4.2.1 / TAG_CREATED / SCANNED_CLEAN.** По прямому указанию владельца создан публичный выпуск: репозиторий `TokhirjonYuldoshev/YTY-Universal` переведён в public, тег `v4.2.1` указывает на финальный приёмочный коммит, релиз содержит проверенный ZIP `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip` (577542 байт, SHA-256 `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`). Перед публикацией выполнен полный скан рабочего дерева и всей истории Git по шаблонам ключей/токенов/паролей/приватных ключей — 0 совпадений. Приёмка: Windows 158/158 PASS, Linux Docker 158 тестов с 7 skip, каталог 93/61/10/66/92, Orchestrator 640/640, QA ENGINE 79/79. `FINAL_ACCEPTANCE.md` переписан под публичный выпуск. Независимый внешний аудит по-прежнему `EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED`.
 

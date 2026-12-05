@@ -9,6 +9,8 @@ YTY UNIVERSAL — переносимый стандарт AI-разработк�
 
 Рабочий каталог — D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal. Исходники — source. Канонический локальный CURRENT и handoff — YTY_UNIVERSAL_REAL_STATE_AND_CONSOLIDATED_DOCS_20261125.md. Самодостаточный мегапромпт передачи другому AI — MASTER_CONTINUATION_PROMPT.md. Этот проектный SKILL отличается по назначению от библиотечного source/prompts/SKILL.md, который входит в дистрибутив.
 
+Публичный выпуск: тег `v4.2.1` в `https://github.com/TokhirjonYuldoshev/YTY-Universal`, артефакт `YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip` (SHA-256 `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`), приёмка в `FINAL_ACCEPTANCE.md`, описание выпуска в `RELEASE_NOTES_v4.2.1.md`.
+
 ## Восстановление и работа
 
 1. Прочитай AGENTS.md, текущий раздел CURRENT, source/README.md и WINDOWS_ACCEPTANCE.md. Определи границу между рабочими исходниками и проверенным ZIP. Сверь Git при его наличии.

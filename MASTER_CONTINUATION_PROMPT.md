@@ -1,7 +1,7 @@
 # MASTER CONTINUATION PROMPT — YTY UNIVERSAL
 
 > Самодостаточный промпт передачи (AI Handoff) для продолжения работы над проектом **YTY UNIVERSAL** без потери контекста, прогресса, ограничений и ранее принятых решений.  
-> Дата подготовки: **2026-12-04 (Asia/Tashkent)** · Статус передачи: **PREPARED_NOT_CONFIRMED** (до подтверждения получения новым исполнителем).
+> Дата подготовки: **2026-12-06 (Asia/Tashkent)** · Статус передачи: **PREPARED_NOT_CONFIRMED** (до подтверждения получения новым исполнителем).
 
 ---
 
@@ -13,7 +13,7 @@
 - **Исходники кандидата:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\source`
 - **Смежный разрешённый проект интеграции:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Cloud-Orchestrator`
 - **Экспорт отчётов и SKILL:** `C:\Users\YTY\Pictures\REPORT\YTY-Universal`
-- **Git:** `NO_GIT_REPOSITORY` (в `YTY-Universal` нет `.git`; версионирование идёт через проверенные ZIP-checkpoint и SHA-256).
+- **Git:** репозиторий `https://github.com/TokhirjonYuldoshev/YTY-Universal`, ветка `main`, публичный тег `v4.2.1`.
 
 ---
 
@@ -46,15 +46,18 @@
 
 ## 4. Текущий этап и последний подтверждённый checkpoint
 
-- **Версия / статус:** `v4.2.1 QA_REVIEW_FIX_PREVIEW / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / FALSE_PASS_PATH_CLOSED` (локальный MVP готов, **не канонический выпуск**).
+- **Версия / статус:** `v4.2.1 PUBLIC_RELEASE / WINDOWS_FULL_PASS / LINUX_DOCKER_PASS / FALSE_PASS_PATH_CLOSED` (публичный тег `v4.2.1`, GitHub release опубликован).
 - **Последний проверенный ZIP:** `D:\SSD-HDD\QA\YTY_Project\GitHub\YTY-Universal\YTY_UNIVERSAL_v4.2.1_QA_REVIEW_FIX_PREVIEW.zip`
-  - Размер: `576 542` байт
+  - Размер: `577 542` байт
   - SHA-256: `0e5f8a287360a0689d171b94f4aaa41dbc76919a63ed8e9428420095c4dda3b1`
-  - Состав: `113` записей, CRC OK, `112` хешей `EVIDENCE_MANIFEST.json`, чистая распаковка с установкой `VERIFIED` → `NO_CHANGES`. Отличается от архивного `REL07_VERIFIED_PREVIEW.zip` только правкой строки 45 в `source/README.md` и её хешем в `source/EVIDENCE_MANIFEST.json`.
+  - Состав: `116` записей, CRC OK, `source/` побайтно совпадает с ZIP, чистая распаковка с установкой `VERIFIED` → `NO_CHANGES`.
 - **Подтверждённые проверки (повторять только при изменении кода/сборки):**
-  - **Windows (Developer Mode `AllowDevelopmentWithoutDevLicense=1`):** `python -B run_checks.py --junit ../windows-rc-readme-fix-junit.xml` → **136/136 PASS, 0 ошибок, 0 пропусков, `exit 0`** (JUnit SHA-256 `e1cbeab277bd4b4ca91064d612a0f1467a83dbaddbddb202b0de768fc315ade1`). Ранее `windows-rel07-verified-junit.xml` — **136/136 PASS, 0 пропусков, `exit 0`**, `10/10 RTM PASS`.
-  - **Офлайн Linux Docker (`python:3.12-slim`, `--network none`, tmpfs):** **135/136 PASS, 0 ошибок, `exit 0`** (3/3 symlink PASS, 1 Windows-only пропуск, 25.276 с).
-  - **Cloud Orchestrator:** `universal_resolver.verify_universal_package()` для `RC_DOCS_FIX_PREVIEW.zip` + `state/universal-v4.2.1-rc-docs-fix-manifest.json` → `UNIVERSAL_PACKAGE_VERIFIED`; `opencode_free_egress.py --check-policy` → `POLICY_OK`, `authEnvPresent: false`; `Run-Fast-Checks.cmd` → **613/613 PASS, `exit 0`**; живой Control Center (`http://127.0.0.1:8787`) → `verifiedArtifacts: 7/7`, `notifications` workflow → `PASS` (`executionId: 393`).
+  - **Windows:** `python -B run_checks.py --junit ../windows-qa-intents-junit.xml` → **158/158 PASS, 0 ошибок, 0 пропусков, `exit 0`**.
+  - **Офлайн Linux Docker (`python:3.12-slim`, `--network none`, tmpfs):** **158 тестов, 7 skip, `exit 0`**.
+  - **QA bridge:** `16/16` unit + `2/2` e2e PASS; fail-closed `FALSE_PASS_BLOCKED`, 29 алиасов с intent.
+  - **Cloud Orchestrator:** `universal_resolver` pin `QA_REVIEW_FIX_PACKAGE_NAME` + `state/universal-v4.2.1-qa-review-fix-manifest.json` (116 записей) → `UNIVERSAL_PACKAGE_VERIFIED`; `Run-Fast-Checks.cmd` → **640/640 PASS, `exit 0`**; S2-041 опубликован.
+  - **QA ENGINE:** `.venv pytest -q` → **79/79 PASS, `exit 0`** (автовыбор браузерного канала).
+  - **Публикация:** полный скан дерева и истории Git на секреты — 0 совпадений; тег `v4.2.1` и release с ZIP созданы.
   - **Client discovery:** Codex `0.172.0` (`14` Skills), OpenCode `2.4.3` (`13` команд + `yty-universal` + `yty-reviewer`), Antigravity (`14` Skills в `.agent/skills` + ручной `yty-status`) — `NATIVE_DISCOVERY_VERIFIED`.
 
 ---
@@ -72,9 +75,9 @@
    - **Cursor discovery:** после интерактивного входа владельца в Cursor проверить 14 Skills в изолированном проекте и откатить их.
    - **Upgrade `v4.1 → v4.2.1`:** если владелец предоставит доверенный полный `YTY_AUTO_INSTALLER_v4.1_UNIVERSAL.zip`, прогнать реальное обновление в изолированной фикстуре.
    - **Неустановленные CLI:** `claude`, `gemini`, Copilot CLI отсутствуют в `PATH` (выполнять только если владелец их установит).
-4. **P2/Release — Канонический выпуск:**
-   - Независимая внешняя верификация доказательств (`EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED` → внешняя проверка).
-   - Инициализация Git / публикация в GitHub — **только после отдельного явного разрешения владельца**.
+4. **P2/Release — Публичный выпуск — ВЫПОЛНЕНО (2026-12-06):**
+   - По прямому указанию владельца репозиторий переведён в public, создан тег `v4.2.1` и GitHub release с ZIP и `RELEASE_NOTES_v4.2.1.md`; перед публикацией выполнен полный скан дерева и истории Git (0 совпадений).
+   - Независимая внешняя верификация доказательств остаётся открытой (`EVIDENCE_CONSISTENT_NOT_INDEPENDENTLY_VERIFIED`).
 
 ---
 
